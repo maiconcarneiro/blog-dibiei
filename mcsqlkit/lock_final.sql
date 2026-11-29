@@ -1,3 +1,13 @@
+/*
+ Script......: lock_final.sql
+ Description.: Final (root) blocking sessions from GV$SESSION with the number of sessions each one blocks
+               and blocker details (user, status, event, SQL_ID, machine, program, module, logon time).
+ Syntax......: @lock_final
+ Parameters..: none
+ Example.....: @lock_final
+ Author......: Maicon Carneiro (dibiei.blog)
+*/
+
 SET LINESIZE 500
 SET PAGESIZE 200
 

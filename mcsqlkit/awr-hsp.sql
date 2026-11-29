@@ -1,8 +1,14 @@
 /*
- script: awr-hsp.sql
- author: Maicon Carneiro (dibiei.blog)
+ Script......: awr-hsp.sql
+ Description.: History per day and plan hash value of a SQL ID from AWR DBA_HIST_SQLSTAT: executions and avg rows,
+               disk reads, IO MB, IO wait, buffer gets, CPU and elapsed time (ms) per execution.
+ Syntax......: @awr-hsp <SQL_ID> <DAYS> <INST_ID>
+ Parameters..: SQL_ID     - SQL identifier
+               DAYS       - number of days to report (since trunc(sysdate) - DAYS)
+               INST_ID    - instance number (0 = all instances)
+ Example.....: @awr-hsp 29qp10usqkqh0 30 0
+ Author......: Maicon Carneiro (dibiei.blog)
 */
-
 
 column NODE new_value VNODE 
 column CNAME new_value VCNAME 
@@ -41,8 +47,8 @@ col sql_id         HEADING  "SQL Id"               format a18
 col plan_hash_value HEADING "Plan|Hash Value"      format 99999999999999
 
 select plan_hash_value                                                                 as plan_hash_value,
-       trunc(b.begin_interval_time)                                                    as report_date,
-       to_char(min(b.begin_interval_time),'hh24:mi')                                   as min_time,
+       trunc(b.end_interval_time)                                                      as report_date,
+       to_char(min(b.end_interval_time),'hh24:mi')                                     as min_time,
        to_char(max(b.end_interval_time),'hh24:mi')                                     as max_time,
        sum(executions_delta)                                                           as Execs,
        sum(rows_processed_delta)                   / greatest(sum(executions_delta),1) as rows_processed,
@@ -57,8 +63,8 @@ join dba_hist_snapshot b on (a.dbid = b.dbid and a.snap_id = b.snap_id and a.ins
 where 1=1
 and sql_id in ('&1')
 -- and executions_delta > 0
-and b.begin_interval_time >= trunc(sysdate) - &2
+and b.end_interval_time >= trunc(sysdate) - &2
 and (&3 = 0 or b.instance_number = &3)
 and b.dbid = (&_SUBQUERY_DBID)
-group by trunc(b.begin_interval_time), plan_hash_value
+group by trunc(b.end_interval_time), plan_hash_value
 order by report_date, plan_hash_value;

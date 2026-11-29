@@ -1,3 +1,15 @@
+/*
+ Script......: toptemp.sql
+ Description.: TOP 20 SQL_IDs by max TEMP space allocated (sum per ASH sample) between two AWR
+               snapshots, with first/last time used, from DBA_HIST_ACTIVE_SESS_HISTORY.
+ Syntax......: @toptemp <BEGIN_SNAP> <END_SNAP> <INST_ID>
+ Parameters..: BEGIN_SNAP - initial AWR snapshot id (excluded, as in the AWR report)
+               END_SNAP   - final AWR snapshot id
+               INST_ID    - instance number (0 = all instances)
+ Example.....: @toptemp 1200 1210 0
+ Author......: Maicon Carneiro (dibiei.blog)
+*/
+
 set linesize 400
 col sql_id format a20
 col temp_max format 999,999,999.99 heading "Temp Usage |Max (MB)"

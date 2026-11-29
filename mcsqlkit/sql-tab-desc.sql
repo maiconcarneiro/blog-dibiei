@@ -1,10 +1,11 @@
 /*
- Script to describe columns and data types for all tables referenced by a SQL_ID
- Syntax: @sql-tab-desc <SQL_ID>
- Example:
-  @sql-tab-desc 0v2k88j1m9b7c
-
- Author: Maicon Carneiro | dibiei.blog
+ Script......: sql-tab-desc.sql
+ Description.: Describes columns and data types (DESC style) of all tables referenced by the execution plan
+               of a SQL_ID in V$SQL_PLAN (cursor cache).
+ Syntax......: @sql-tab-desc <SQL_ID>
+ Parameters..: SQL_ID - SQL id
+ Example.....: @sql-tab-desc 0v2k88j1m9b7c
+ Author......: Maicon Carneiro (dibiei.blog)
 */
 
 PROMP

@@ -1,11 +1,12 @@
 /*
- Script...: switchgb.sql
- Syntax...: @switchgb <Qt_Days>
- Purpose..: Show the history of generated archived logs per hour in GB for the last N days.
-
- Author...: Maicon Carneiro (dibiei.blog)
- Created..: 2026-04-01
- Updated..: 2026-04-01
+ Script......: switchgb.sql
+ Description.: Generated archived logs per hour in GB (day x hour matrix) for the last N days,
+               from GV$ARCHIVED_LOG.
+ Syntax......: @switchgb <DAYS>
+ Parameters..: DAYS - number of days to report
+ Example.....: @switchgb 7
+ Notes.......: Created 2026-04-01, updated 2026-04-01
+ Author......: Maicon Carneiro (dibiei.blog)
 */
 
 PROMP

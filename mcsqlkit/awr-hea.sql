@@ -1,3 +1,15 @@
+/*
+ Script......: awr-hea.sql
+ Description.: History per snapshot of a wait event from AWR DBA_HIST_SYSTEM_EVENT: snapshot begin/end time,
+               total waits and avg wait time (ms) over the last N hours.
+ Syntax......: @awr-hea <EVENT_NAME> <HOURS> <INST_ID>
+ Parameters..: EVENT_NAME - wait event name
+               HOURS      - number of hours to report (since sysdate - HOURS/24)
+               INST_ID    - instance number (0 = all instances)
+ Example.....: @awr-hea "db file sequential read" 24 0
+ Author......: Maicon Carneiro (dibiei.blog)
+*/
+
 set linesize 400
 set pages 50
 col snap_id     heading "snap1"           format 999999
@@ -57,7 +69,7 @@ from (
   and stats.snap_id=s.snap_id
   and stats.dbid=s.dbid
   and s.dbid = (&_SUBQUERY_DBID)
-  and s.begin_interval_time >= sysdate - &2/24
+  and s.end_interval_time >= sysdate - &2/24
   and (&3 = 0 or s.instance_number = &3) 
 order by snap_id
  ) 

@@ -1,3 +1,12 @@
+/*
+ Script......: show-user.sql
+ Description.: Prints all DBA_USERS columns of a database user vertically (column name : value) using DBMS_SQL.
+ Syntax......: @show-user
+ Parameters..: USER_NAME - prompted interactively (exact, case sensitive user name)
+ Example.....: @show-user
+ Author......: Maicon Carneiro (dibiei.blog)
+*/
+
 set lines 400
 set verify off;
 undef USER_NAME

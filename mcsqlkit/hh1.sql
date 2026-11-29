@@ -1,3 +1,14 @@
+/*
+ Script......: hh1.sql
+ Description.: All plan hash values of a SQL_ID: from AWR (DBA_HIST_SQL_PLAN/SQLSTAT/SNAPSHOT) with cost,
+               first/last used, first parsed and elapsed time, plus the average elapsed time (secs) per
+               plan from the cursor cache (GV$SQL) or AWR.
+ Syntax......: @hh1 <SQL_ID>
+ Parameters..: SQL_ID - SQL identifier
+ Example.....: @hh1 c3bpu9sapxhpw
+ Author......: Maicon Carneiro (dibiei.blog)
+*/
+
 SET verify OFF
 SET feedback OFF
 ALTER SESSION SET NLS_TIMESTAMP_FORMAT='YYYY-MM-DD HH24:MI:SS';
@@ -26,15 +37,15 @@ SELECT p.sql_id
      , MAX(s.end_interval_time)  last_used
      , MIN(s.end_interval_time)  first_used
      , MIN(p.timestamp)          first_parsed
-     , ROUND(SUM(ss.elapsed_time_total/1e6)/ decode(SUM(ss.executions_total /1e6),0,1,1) ,4) avg_et_secs
-  FROM gv$database d
+     , ROUND(SUM(ss.elapsed_time_delta/1e6) / NULLIF(SUM(ss.executions_delta),0) ,4) avg_et_secs
+  FROM v$database d
      , dba_hist_sql_plan p
      , dba_hist_sqlstat ss
      , dba_hist_snapshot s
 WHERE d.dbid = p.dbid
    AND p.dbid = ss.dbid (+)
    AND p.sql_id = ss.sql_id (+)
-   AND p.plan_hash_value = ss.plan_hash_value
+   AND p.plan_hash_value = ss.plan_hash_value (+)
    AND ss.dbid = s.dbid (+)
    AND ss.instance_number = s.instance_number (+)
    AND ss.snap_id = s.snap_id (+)

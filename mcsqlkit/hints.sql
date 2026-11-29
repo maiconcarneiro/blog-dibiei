@@ -1,3 +1,13 @@
+/*
+ Script......: hints.sql
+ Description.: Lists the outline hints stored in SQL Profiles (SYS.SQLOBJ$DATA joined with
+               DBA_SQL_PROFILES) for the profile name(s) matching the given pattern.
+ Syntax......: @hints <PROFILE_NAME>
+ Parameters..: PROFILE_NAME - SQL Profile name or LIKE pattern (wildcard % allowed)
+ Example.....: @hints SYS_SQLPROF_0123456789abcdef
+ Author......: Maicon Carneiro (dibiei.blog)
+*/
+
 set linesize 400
 col hint for a200
 select hint from (

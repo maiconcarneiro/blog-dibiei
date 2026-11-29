@@ -1,3 +1,13 @@
+/*
+ Script......: test_color.sql
+ Description.: Test script that prints a text with ANSI background color escape codes to check
+               terminal color support.
+ Syntax......: @test_color <COLOR_NUMBER>
+ Parameters..: COLOR_NUMBER - color number (only used by the commented test blocks)
+ Example.....: @test_color 180
+ Author......: Maicon Carneiro (dibiei.blog)
+*/
+
 def _COLOR_NUMBER=&1
 /*
 select 

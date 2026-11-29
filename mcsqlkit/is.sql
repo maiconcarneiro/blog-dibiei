@@ -1,3 +1,13 @@
+/*
+ Script......: is.sql
+ Description.: Instance status of all instances from GV$INSTANCE and GV$DATABASE
+               (status, database role, open mode, instance/host name, logins and startup time).
+ Syntax......: @is
+ Parameters..: none
+ Example.....: @is
+ Author......: Maicon Carneiro (dibiei.blog)
+*/
+
 alter session set nls_date_format='yyyy-mm-dd hh24:mi:ss';
 set tab off;
 set linesize 200

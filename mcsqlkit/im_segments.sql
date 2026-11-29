@@ -1,3 +1,13 @@
+/*
+ Script......: im_segments.sql
+ Description.: Segments populated in the In-Memory column store (GV$IM_SEGMENTS): populate status,
+               segment size, In-Memory size, MB not populated, priority and compression.
+ Syntax......: @im_segments
+ Parameters..: none
+ Example.....: @im_segments
+ Author......: Maicon Carneiro (dibiei.blog)
+*/
+
 set linesize 400
 col owner format a20
 col segment_name         heading 'Segment | name'          format a25

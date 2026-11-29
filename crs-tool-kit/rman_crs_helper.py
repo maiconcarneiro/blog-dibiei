@@ -45,7 +45,13 @@ Connection model (central fan-out, like the other crs-tool-kit scripts):
     script (including the catalog password) is sent over the SSH stdin
     (`rman cmdfile=/dev/stdin`), so it never appears in `ps` or in a file
     on the node, and RMAN stops at the first error (cmdfile semantics).
-  * Databases are processed in parallel (--parallel).
+  * Databases are processed in parallel (--parallel = databases at the
+    same time). Channels inside each RMAN session come from the database's
+    CONFIGURE ... PARALLELISM, or from --channels N, which wraps the
+    commands in `run { allocate channel ch1..chN ...; <commands> }`
+    (not allowed with LIST: RMAN rejects LIST inside RUN).
+  * NLS_DATE_FORMAT='DD-MON-YYYY HH24:MI:SS' is exported before RMAN
+    starts, so dates in the logs include the time.
 
 Safety: commands that only read (list / report / show / validate /
 restore ... preview|validate) run directly. Anything else (crosscheck,
@@ -75,6 +81,10 @@ Examples:
     # read-only report, only some databases, with a recovery catalog
     ./rman_crs_helper.py -g dbs_group --db-filter 'earth|mars' \\
         --catalog rco@catdb -e 'report obsolete'
+
+    # 3 databases at a time, 2 disk channels inside each one (RUN block)
+    ./rman_crs_helper.py -p 3 --channels 2 -y \\
+        -e 'crosscheck archivelog all' -e 'delete noprompt obsolete'
 
     # commands from a local RMAN script file, only standby databases
     ./rman_crs_helper.py --cmdfile purge_arch.rman --role standby -y
@@ -290,6 +300,33 @@ def is_read_only(rman_text: str) -> bool:
     return True
 
 
+def check_channels_compatible(commands: str) -> Optional[str]:
+    """Error message when the commands cannot be wrapped in a RUN block by
+    --channels, else None. LIST is rejected by RMAN inside RUN
+    (RMAN-00558, verified on 19c); a user RUN/ALLOCATE would nest."""
+    body = re.sub(r"#.*", "", commands)
+    stmts = [s.strip().lower() for s in body.split(";") if s.strip()]
+    for s in stmts:
+        first = re.split(r"[\s{]", s, maxsplit=1)[0]
+        if first == "run" or first == "allocate" or s.startswith("run{"):
+            return ("--channels cannot be used with commands that already have "
+                    "their own RUN block / ALLOCATE CHANNEL")
+        if first == "list":
+            return ("--channels cannot be used with LIST (RMAN does not allow "
+                    "LIST inside a RUN block); run LIST without --channels")
+    return None
+
+
+def wrap_channels(commands: str, channels: int, device: str) -> str:
+    """Wrap the commands in a RUN block allocating N channels (ch1..chN)."""
+    lines = ["run {"]
+    for i in range(1, channels + 1):
+        lines.append("allocate channel ch{0} device type {1};".format(i, device))
+    lines.append(commands)
+    lines.append("}")
+    return "\n".join(lines)
+
+
 def build_rman_script(commands: str, catalog: Optional[Tuple[str, str, str]]
                       ) -> str:
     lines = ["connect target /"]
@@ -342,7 +379,7 @@ def run_rman(db: Database, script: str, secrets: List[str], log_path: str,
     remote = (
         "export ORACLE_HOME={oh}; export ORACLE_SID={sid}; "
         "export PATH=\"$ORACLE_HOME/bin:$PATH\"; "
-        "export NLS_DATE_FORMAT='YYYY-MM-DD HH24:MI:SS'; "
+        "export NLS_DATE_FORMAT='DD-MON-YYYY HH24:MI:SS'; "
         "{tmo}$ORACLE_HOME/bin/rman cmdfile=/dev/stdin 2>&1"
     ).format(oh=oh, sid=shlex.quote(db.instance),
              tmo="timeout {0} ".format(run_timeout) if run_timeout else "")
@@ -504,6 +541,15 @@ def build_parser() -> argparse.ArgumentParser:
                     help="also connect to this recovery catalog. Without /PWD "
                          "the password comes from $" + CATALOG_PW_ENV +
                          " or is prompted once (default: nocatalog)")
+    cm.add_argument("--channels", type=int, default=0, metavar="N",
+                    help="wrap the commands in a RUN block that allocates N "
+                         "channels per database (default: 0 = no RUN block, RMAN "
+                         "uses the database's CONFIGURE ... PARALLELISM). Not "
+                         "allowed with LIST or with your own RUN/ALLOCATE")
+    cm.add_argument("--channel-type", default="disk", metavar="TYPE",
+                    help="device type for --channels (default: disk). For SBT "
+                         "the media manager defaults must be configured in the "
+                         "database (no PARMS are passed)")
 
     sel = p.add_mutually_exclusive_group(required=False)
     sel.add_argument("-g", "--group", metavar="FILE",
@@ -567,6 +613,20 @@ def main(argv: Optional[List[str]] = None) -> int:
     if args.parallel < 1:
         print("error: --parallel must be >= 1", file=sys.stderr)
         return 1
+    # Decide read-only on the user's own commands (before any RUN wrapper).
+    read_only = is_read_only(commands)
+    if args.channels < 0:
+        print("error: --channels must be >= 0", file=sys.stderr)
+        return 1
+    if args.channels:
+        problem = check_channels_compatible(commands)
+        if problem:
+            print("error: " + problem, file=sys.stderr)
+            return 1
+        if not re.match(r"^[A-Za-z0-9_]+$", args.channel_type):
+            print("error: invalid --channel-type", file=sys.stderr)
+            return 1
+        commands = wrap_channels(commands, args.channels, args.channel_type)
     if args.ssh_key:
         args.ssh_key = os.path.expanduser(args.ssh_key)
         if not os.path.exists(args.ssh_key):
@@ -626,7 +686,6 @@ def main(argv: Optional[List[str]] = None) -> int:
         choose_target(d, reach_short)
 
     targets = [d for d in dbs if d.node]
-    read_only = is_read_only(commands)
     script_shown = build_rman_script(
         commands, (catalog[0], MASK, catalog[2]) if catalog else None)
 

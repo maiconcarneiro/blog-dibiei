@@ -1,3 +1,14 @@
+/*
+ Script......: awr-he.sql
+ Description.: History per day of a wait event from AWR DBA_HIST_SYSTEM_EVENT: background/foreground/total
+               waits, avg wait time (ms) and min/max avg wait time per snapshot.
+ Syntax......: @awr-he <EVENT_NAME> <DAYS> <INST_ID>
+ Parameters..: EVENT_NAME - wait event name
+               DAYS       - number of days to report (since trunc(sysdate) - DAYS)
+               INST_ID    - instance number (0 = all instances)
+ Example.....: @awr-he "log file sync" 7 0
+ Author......: Maicon Carneiro (dibiei.blog)
+*/
 
 -- get instance names
 column NODE new_value VNODE 
@@ -55,7 +66,7 @@ from (
 select
   s.instance_number inst_id,
   s.snap_id,
-  s.begin_interval_time begin_snap,
+  s.end_interval_time begin_snap,
   s.end_interval_time end_snap,
   event_name,
   wait_class,
@@ -85,7 +96,7 @@ from (
   and stats.snap_id=s.snap_id
   and stats.dbid=s.dbid
   and s.dbid = (&_SUBQUERY_DBID)
-  and s.begin_interval_time >= trunc(sysdate) - &2
+  and s.end_interval_time >= trunc(sysdate) - &2
   and (&3 = 0 or s.instance_number = &3) 
 order by snap_id
 ) where snap_id > min_snap_id 

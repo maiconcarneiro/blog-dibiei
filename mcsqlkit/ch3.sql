@@ -1,9 +1,14 @@
 /*
- Script to list the TOP Wait Events of a SQL ID via AWR-ASH
- Example: @ch3 <SQL_ID>  <DAYS>
-
- 2022 - Shared by Marcelo Favero (@enkitec)
- 2023 - Maicon Carneiro: Adjusted the script to list one event per line instead of separated by comma.
+ Script......: ch3.sql
+ Description.: History per snapshot of a SQL ID from AWR DBA_HIST_SQLSTAT with plan hash value, executions,
+               avg time (ms), avg rows and the TOP 5 wait events of each snapshot from DBA_HIST_ACTIVE_SESS_HISTORY.
+ Syntax......: @ch3 <SQL_ID> <DAYS>
+ Parameters..: SQL_ID     - SQL identifier
+               DAYS       - number of days to report (since sysdate - DAYS)
+ Example.....: @ch3 7h35uxf5uhmm1 7
+ Credits.....: 2022 - shared by Marcelo Favero (enkitec)
+               2023 - adjusted to list one event per line instead of separated by comma
+ Adapted by..: Maicon Carneiro (dibiei.blog)
 */
 
 undefine sql_id
@@ -15,7 +20,7 @@ set verify off;
 
 col execs               FORMAT 999,999,999
 col avg_lio             FORMAT 999,999,999,999.9 
-col begin_interval_time FORMAT a20
+col end_interval_time   FORMAT a20
 col node                FORMAT 99999
 col waits format a100
 col sql_id format a1 trunc
@@ -34,13 +39,13 @@ ALTER SESSION SET NLS_TIMESTAMP_FORMAT = 'YYYY-MM-DD HH24:MI:SS';
 SELECT 
     node,
 	snap_id,
-    begin_interval_time,
+    end_interval_time,
     sql_id,
     plan_hash_value,
     execs,
 --    round((avg_etime / 1000000), 2) avg_time_sec,
     round((avg_etime /    1000), 2) avg_time_ms,
---    round((avg_etime/1000),2) - LAG(round((avg_etime/1000),2),1,0) OVER (ORDER BY begin_interval_time) "DIFF(ms)",
+--    round((avg_etime/1000),2) - LAG(round((avg_etime/1000),2),1,0) OVER (ORDER BY end_interval_time) "DIFF(ms)",
     avg_rows_proc,
 --    sql_hist_px_1exec,
 --    sql_profile,
@@ -49,7 +54,7 @@ FROM (
 SELECT
     ss.snap_id,
     ss.instance_number node,
-    begin_interval_time,
+    end_interval_time,
     sql_id,
     plan_hash_value,
     nvl(executions_delta, 0) execs,

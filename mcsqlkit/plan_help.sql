@@ -1,3 +1,13 @@
+/*
+ Script......: plan_help.sql
+ Description.: Prints a quick reference of the plan management scripts (list, enable/disable baselines
+               and profiles, fix a plan with a baseline or with a SQL Profile).
+ Syntax......: @plan_help
+ Parameters..: none
+ Example.....: @plan_help
+ Author......: Maicon Carneiro (dibiei.blog)
+*/
+
 PROMP
 PROMP =======================================================================
 PROMP

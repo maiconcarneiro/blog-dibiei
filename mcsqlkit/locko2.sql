@@ -1,5 +1,11 @@
 /*
- Script to query locks by object
+ Script......: locko2.sql
+ Description.: Locks by object: sessions holding or requesting locks on tables whose name matches a pattern
+               (GV$LOCK, GV$SESSION, ALL_OBJECTS), with lock time, user, lock mode held/requested and lock type.
+ Syntax......: @locko2 <TABLE_NAME>
+ Parameters..: TABLE_NAME - table name or part of it (case-insensitive)
+ Example.....: @locko2 ORDERS
+ Author......: Maicon Carneiro (dibiei.blog)
 */
 
 set linesize 400

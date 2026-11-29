@@ -1,3 +1,13 @@
+/*
+ Script......: task_plans.sql
+ Description.: Shows the SQL statistics per SQL_ID and plan hash value (elapsed, CPU, buffer gets,
+               IO, cost) of an advisor task execution from DBA_ADVISOR_SQLSTATS.
+ Syntax......: @task_plans <EXEC_NAME>
+ Parameters..: EXEC_NAME - advisor execution name (case sensitive)
+ Example.....: @task_plans EXEC_1234
+ Author......: Maicon Carneiro (dibiei.blog)
+*/
+
 set linesize 400
 set pages 1000
 col exec_name  format a15

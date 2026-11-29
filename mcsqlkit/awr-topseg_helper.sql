@@ -1,3 +1,15 @@
+/*
+ Script......: awr-topseg_helper.sql
+ Description.: Helper (not called directly): TOP 5 segments from AWR DBA_HIST_SEG_STAT for the metric defined in
+               _AWR_TOPSEG_COLUMN, with % of the total captured for all segments.
+ Syntax......: @awr-topseg_helper <BEGIN_SNAP> <END_SNAP>
+ Parameters..: BEGIN_SNAP - initial AWR snapshot id
+               END_SNAP   - final AWR snapshot id
+ Example.....: @topsegbusy 1200 1210
+ Called by...: topsegbch, topsegbusy, topsegitl, topseglock, topsegscan
+               (via @<_REPO_TYPE>-topseg_helper after defining _AWR_TOPSEG_DESCRIPTION and _AWR_TOPSEG_COLUMN)
+ Author......: Maicon Carneiro (dibiei.blog)
+*/
 
 -- get the instance name
 @_query_dbid

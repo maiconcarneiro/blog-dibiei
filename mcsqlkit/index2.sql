@@ -1,12 +1,12 @@
-  /*
- Script to list columns of all indexes for a specific table
- Syntax: @index <SCHEMA> <TABLE>
-  
-  Examples:
-   @index SOE ORDERS
-   @index sh sales
-
- Author: Maicon Carneiro | dibiei.blog
+/*
+ Script......: index2.sql
+ Description.: Lists the indexes of a table with their column list (ordered by column position)
+               and last analyzed date, from DBA_IND_COLUMNS and DBA_IND_STATISTICS.
+               Same as index.sql, but receives the table as a single OWNER.TABLE argument.
+ Syntax......: @index2 <OWNER.TABLE>
+ Parameters..: OWNER.TABLE - table owner and name separated by a dot
+ Example.....: @index2 SOE.ORDERS
+ Author......: Maicon Carneiro (dibiei.blog)
 */
 
   PROMP

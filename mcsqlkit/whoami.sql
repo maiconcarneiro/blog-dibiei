@@ -1,3 +1,13 @@
+/*
+ Script......: whoami.sql
+ Description.: Shows the database name and the current session identity (session user,
+               authenticated identity, authentication method, LDAP server type, enterprise identity).
+ Syntax......: @whoami
+ Parameters..: none
+ Example.....: @whoami
+ Author......: Maicon Carneiro (dibiei.blog)
+*/
+
 set heading off
 select 'DB_NAME (from v$database) : '||name,
        'SESSION_USER              : '||sys_context('USERENV','SESSION_USER'),

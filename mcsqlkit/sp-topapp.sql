@@ -1,3 +1,15 @@
+/*
+ Script......: sp-topapp.sql
+ Description.: TOP 20 SQL statements by application wait time between two STATSPACK snapshots (STATS$SQL_SUMMARY),
+               with elapsed time, executions, % of DB time and averages per execution.
+ Syntax......: @sp-topapp <BEGIN_SNAP> <END_SNAP> <INST_ID>
+ Parameters..: BEGIN_SNAP - initial Statspack snapshot id
+               END_SNAP   - final Statspack snapshot id
+               INST_ID    - instance number (0 = all instances)
+ Example.....: @sp-topapp 1200 1210 0
+ Author......: Maicon Carneiro (dibiei.blog)
+*/
+
 set feedback off
 set pages 50
 set head on

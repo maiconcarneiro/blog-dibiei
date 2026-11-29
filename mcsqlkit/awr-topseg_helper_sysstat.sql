@@ -1,3 +1,16 @@
+/*
+ Script......: awr-topseg_helper_sysstat.sql
+ Description.: Helper (not called directly): TOP 5 segments from AWR DBA_HIST_SEG_STAT for the metric defined in
+               _AWR_TOPSEG_COLUMN, with % of the instance-wide DBA_HIST_SYSSTAT total (_AWR_TOPSEG_STAT_NAME).
+ Syntax......: @awr-topseg_helper_sysstat <BEGIN_SNAP> <END_SNAP>
+ Parameters..: BEGIN_SNAP - initial AWR snapshot id
+               END_SNAP   - final AWR snapshot id
+ Example.....: @topseglr 1200 1210
+ Called by...: topseglr, topsegpr, topsegprr, topsegpw, topsegpwr, topsegdpr, topsegdpw
+               (via @<_REPO_TYPE>-topseg_helper_sysstat after defining _AWR_TOPSEG_DESCRIPTION,
+               _AWR_TOPSEG_COLUMN and _AWR_TOPSEG_STAT_NAME)
+ Author......: Maicon Carneiro (dibiei.blog)
+*/
 
 -- get the instance name
 @_query_dbid

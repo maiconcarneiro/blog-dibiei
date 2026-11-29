@@ -1,13 +1,14 @@
 /*
- script: sysstat-x.sql
- author: Maicon Carneiro (dibiei.blog)
-
- description: Dispatcher for the x report: runs sp-sysstat-x.sql or awr-sysstat-x.sql according to the repository type defined in _REPO_TYPE (see use_awr.sql). Matrix (day x hour) with the total of a SYSSTAT statistic per hour. Bytes are shown in MBytes, other values are divided by 1000.
- Source.: STATSPACK or AWR, depending on _REPO_TYPE
- inst_id = 0 for all instances (cluster), or the instance number.
-
- usage..: SQL> @sysstat-x <statistic> <days> <inst_id>
- example: SQL> @sysstat-x "physical read total bytes" 7 0
+ Script......: sysstat-x.sql
+ Description.: Matrix (day x hour) with the total of a SYSSTAT statistic per hour (bytes shown in
+               MBytes, other values divided by 1000).
+               Dispatches to awr-sysstat-x.sql or sp-sysstat-x.sql according to _REPO_TYPE (see use_awr.sql).
+ Syntax......: @sysstat-x <STAT_NAME> <DAYS> <INST_ID>
+ Parameters..: STAT_NAME - statistic name (double quotes if it has spaces)
+               DAYS      - number of days to report
+               INST_ID   - instance number (0 = all instances)
+ Example.....: @sysstat-x "physical read total bytes" 7 0
+ Author......: Maicon Carneiro (dibiei.blog)
 */
 
 @&_REPO_TYPE-sysstat-x.sql "&1" &2 &3

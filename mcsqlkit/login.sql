@@ -1,14 +1,16 @@
-
 /*
- script: login.sql
- author: Maicon Carneiro (dibiei.blog)
-
- This is the default login.sql used by mcsqlkit scripts
- Run this script as first step is required to use the major AWR and Statspack scripts from the mcsqlkit
- Please use "export ORACLE_PATH=<path to mcsqlkit scripts>" before start the SQL*PLUS session.
-
- If you have any questions, please reach out me at contact page from my blog: https://dibiei.blog
- 
+ Script......: login.sql
+ Description.: Default login.sql used by mcsqlkit. Sets the SQL*Plus environment and the substitution variables
+               used by the scripts (_DBID, _CON_DBID, _ORA_VERSION, _ORA_EDITION, _REPO_TYPE awr or sp, etc)
+               and prints the connection and repository info.
+ Syntax......: @login
+ Parameters..: none
+ Example.....: @login
+ Note........: Running this script first is required to use the major AWR and Statspack scripts from mcsqlkit.
+               Use "export ORACLE_PATH=<path to mcsqlkit scripts>" before starting the SQL*Plus session
+               so it runs automatically at login.
+               Questions: contact page at https://dibiei.blog
+ Author......: Maicon Carneiro (dibiei.blog)
 */
 
 @_query_dbid

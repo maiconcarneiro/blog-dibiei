@@ -1,3 +1,13 @@
+/*
+ Script......: su.sql
+ Description.: Lists the ACTIVE user sessions (GV$SESSION) of a given username, with instance,
+               SID, serial#, machine, OS user, module, SQL_ID, last execution start and event.
+ Syntax......: @su <USERNAME>
+ Parameters..: USERNAME - database username (case insensitive)
+ Example.....: @su SOE
+ Author......: Maicon Carneiro (dibiei.blog)
+*/
+
 set verify off
 set pagesize 1000
 set linesize 400

@@ -1,3 +1,15 @@
+/*
+ Script......: sp-hea.sql
+ Description.: History per snapshot of a wait event from STATSPACK (STATS$SYSTEM_EVENT) over the last N hours:
+               begin/end time, background, foreground and total waits with average wait time.
+ Syntax......: @sp-hea <EVENT_NAME> <HOURS> <INST_ID>
+ Parameters..: EVENT_NAME - exact wait event name (use quotes when it has spaces)
+               HOURS      - number of hours
+               INST_ID    - instance number (0 = all instances)
+ Example.....: @sp-hea "log file sync" 6 0
+ Author......: Maicon Carneiro (dibiei.blog)
+*/
+
 set feedback off
 set linesize 400
 set pages 50

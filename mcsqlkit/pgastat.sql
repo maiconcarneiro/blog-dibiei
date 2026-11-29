@@ -1,3 +1,13 @@
+/*
+ Script......: pgastat.sql
+ Description.: PGA statistics from GV$PGASTAT pivoted with one column per instance (bytes shown in MB),
+               filtered by statistic name.
+ Syntax......: @pgastat <NAME_PATTERN>
+ Parameters..: NAME_PATTERN - part of the statistic name (case-sensitive)
+ Example.....: @pgastat PGA
+ Author......: Maicon Carneiro (dibiei.blog)
+*/
+
 set linesize 400
 SET PAGES 50
 SET FEEDBACK OFF

@@ -1,3 +1,13 @@
+/*
+ Script......: im_jg.sql
+ Description.: In-Memory Join Groups (DBA_JOINGROUPS): owner, name, table, column, auto created,
+               creation date, flags, number of symbols and global dictionary size/address.
+ Syntax......: @im_jg
+ Parameters..: none
+ Example.....: @im_jg
+ Author......: Maicon Carneiro (dibiei.blog)
+*/
+
 COL JOINGROUP_OWNER   HEADING 'JoinGroup|Owner' FORMAT A15
 COL JOINGROUP_NAME    HEADING 'JoinGroup|Name' FORMAT A30
 COL TABLE_NAME        HEADING 'Table|Name' FORMAT a30

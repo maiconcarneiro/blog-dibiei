@@ -1,3 +1,14 @@
+/*
+ Script......: plan_list2.sql
+ Description.: Lists for a signature the SQL Plan Baselines (DBA_SQL_PLAN_BASELINES with plan hash value),
+               SQL Profiles (DBA_SQL_PROFILES) and plans loaded in memory (GV$SQL).
+               Called by plan_list.sql, can also be called directly with a signature.
+ Syntax......: @plan_list2 <SIGNATURE>
+ Parameters..: SIGNATURE - SQL signature (exact matching signature)
+ Example.....: @plan_list2 1234567890123456789
+ Author......: Maicon Carneiro (dibiei.blog)
+*/
+
 PROMP SIGNATURE.: &1
 PROMP
 PROMP 1) SQL Plan Baselines:

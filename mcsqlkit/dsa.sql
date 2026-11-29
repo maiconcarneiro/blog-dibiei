@@ -1,3 +1,13 @@
+/*
+ Script......: dsa.sql
+ Description.: Statistics of a SQL ID from GV$SQL per plan hash value, child and instance: executions, avg
+               buffer gets, disk reads, rows, IO/CPU/elapsed/application time (ms) and Smart Scan usage / % IO saved.
+ Syntax......: @dsa <SQL_ID>
+ Parameters..: SQL_ID     - SQL identifier
+ Example.....: @dsa 7h35uxf5uhmm1
+ Author......: Maicon Carneiro (dibiei.blog)
+*/
+
 PROMP
 PROMP Metric....: Statistics from GV$SQL grouped by SQL_ID and PHV (avg per exec)
 PROMP SQL ID....: &1

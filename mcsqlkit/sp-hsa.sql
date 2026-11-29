@@ -1,3 +1,15 @@
+/*
+ Script......: sp-hsa.sql
+ Description.: History per snapshot of a SQL_ID from STATSPACK (STATS$SQL_SUMMARY) over the last N hours:
+               executions and averages per execution of gets, reads, rows, CPU, application wait and elapsed time.
+ Syntax......: @sp-hsa <SQL_ID> <HOURS> <INST_ID>
+ Parameters..: SQL_ID  - SQL id
+               HOURS   - number of hours (the report label says Days)
+               INST_ID - instance number (0 = all instances)
+ Example.....: @sp-hsa 29qp10usqkqh0 24 0
+ Author......: Maicon Carneiro (dibiei.blog)
+*/
+
 set feedback off
 SET VERIFY OFF
 SET PAGES 50

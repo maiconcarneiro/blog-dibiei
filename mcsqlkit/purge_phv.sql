@@ -1,3 +1,13 @@
+/*
+ Script......: purge_phv.sql
+ Description.: Purges from the shared pool all cursors (GV$SQLAREA) with a given plan hash value in all instances,
+               creating one auto-drop DBMS_SCHEDULER job per cursor pinned to the cursor's instance.
+ Syntax......: @purge_phv <PLAN_HASH_VALUE>
+ Parameters..: PLAN_HASH_VALUE - plan hash value of the cursors to purge
+ Example.....: @purge_phv 1234567890
+ Author......: Maicon Carneiro (dibiei.blog)
+*/
+
 set feedback off;
 set verify off;
 

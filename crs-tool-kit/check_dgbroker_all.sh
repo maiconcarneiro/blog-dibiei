@@ -4,7 +4,7 @@
 # Default: databases, ORACLE_HOME and running instances are discovered from CRS (srvctl).
 #          Can be executed from any node; dgmgrl runs (via ssh) on a node where an instance is running.
 # Local mode (-l): discover instances from ps (ora_pmon) on the local server and use /etc/oratab.
-# Created by Maicon Carneiro - Pythian
+# Created by Maicon Carneiro (dibiei.blog)
 
 VERBOSE="N"
 SHOW_ALL="N"

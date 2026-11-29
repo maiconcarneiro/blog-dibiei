@@ -1,13 +1,14 @@
 /*
-
- getawr.sql v1.0
- Script to generate AWR report on the Client side (SQL*PLUS or SQLcl)
- Can be used to generate an HTML report for the Local Instance, any instance in the Cluster, or Global
-
- Date       | Author             | Modification
- ----------- -------------------- ------------------------------------------------------------------------
- 08/04/2022 | Maicon Carneiro    | Created the script
- 
+ Script......: getawr.sql
+ Description.: Interactive generation of an AWR HTML report on the client side (SQL*Plus or SQLcl):
+               asks the instance and number of days, lists the snapshots, asks begin/end snap
+               and spools INSTANCE-HOST-BEGIN-END-.html (instance level or Global RAC report).
+ Syntax......: @getawr
+ Parameters..: none
+ Example.....: @getawr
+ Notes.......: Inst ID prompt accepts 0 for a Global (RAC) report, empty = local instance
+ Created.....: 08/04/2022
+ Author......: Maicon Carneiro (dibiei.blog)
 */
 
 SET VERIFY OFF

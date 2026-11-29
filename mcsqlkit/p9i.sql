@@ -1,3 +1,13 @@
+/*
+ Script......: p9i.sql
+ Description.: Execution plan tree of a cursor built from V$SQL_PLAN with CONNECT BY (9i style, without DBMS_XPLAN).
+ Syntax......: @p9i <SQL_ID> <CHILD_NUMBER>
+ Parameters..: SQL_ID       - SQL identifier
+               CHILD_NUMBER - cursor child number
+ Example.....: @p9i c3bpu9sapxhpw 0
+ Author......: Maicon Carneiro (dibiei.blog)
+*/
+
 set linesize 400
 col text_line format a60
 with base_plan_table as ( /*+ MATERIALIZE */

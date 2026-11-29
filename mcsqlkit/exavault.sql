@@ -1,8 +1,13 @@
-/* Script exavault.sql
-   Shows the spaced provisioned and used in the Exascale Vault
-
-   Maicon Carneiro (dibiei.blog)
-   13/04/2025
+/*
+ Script......: exavault.sql
+ Description.: Space and IOPS provisioned and used in the Exascale Vault (V$EXA_VAULT):
+               High Capacity IOPS/space provisioned and used (GB and %), Flash and XRMEM cache provisioned.
+ Syntax......: @exavault
+ Parameters..: none
+ Example.....: @exavault
+ Notes.......: High Capacity space values are divided by 3 (triple mirroring)
+ Created.....: 13/04/2025
+ Author......: Maicon Carneiro (dibiei.blog)
 */
 
 set linesize 200

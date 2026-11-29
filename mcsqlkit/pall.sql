@@ -1,3 +1,13 @@
+/*
+ Script......: pall.sql
+ Description.: Prints the DBMS_XPLAN.DISPLAY_CURSOR plan (full format) for every distinct plan hash value
+               of a SQL_ID found in GV$SQL, using the lowest child number of each plan.
+ Syntax......: @pall <SQL_ID>
+ Parameters..: SQL_ID - SQL identifier
+ Example.....: @pall c3bpu9sapxhpw
+ Author......: Maicon Carneiro (dibiei.blog)
+*/
+
 SET LINESIZE 1000
 SET PAGESIZE 10000
 SET SERVEROUTPUT ON SIZE UNLIMITED FORMAT WRAPPED

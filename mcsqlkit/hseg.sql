@@ -1,3 +1,12 @@
+/*
+ Script......: hseg.sql
+ Description.: Menu that lists the available AWR segment statistics scripts (hseglr, hsegpr, hsegbusy...)
+               and their syntax.
+ Syntax......: @hseg
+ Parameters..: none
+ Example.....: @hseg
+ Author......: Maicon Carneiro (dibiei.blog)
+*/
 
 PROMP ********************************************************************************
 PROMP Segment Statistics in AWR

@@ -1,15 +1,15 @@
 /*
- Script to count active user sessions at different grouping levels.
- Syntax: @count <column_list> <inst_id>
- Examples:
-  @count sql_id 0
-  @count username,module 0
-  @count sql_id,event 1
-  @count sql_id,event 2
-  @count username,osuser,program,module,machine 0
-
- Maicon Carneiro | dibiei.blog
- Last Updated: 25/10/2024
+ Script......: count.sql
+ Description.: Count of user sessions from GV$SESSION (active, inactive, killed and total) grouped by any
+               list of GV$SESSION columns.
+ Syntax......: @count <COLUMN_LIST> <INST_ID>
+ Parameters..: COLUMN_LIST - comma separated list of GV$SESSION columns (no spaces)
+               INST_ID    - instance number (0 = all instances)
+ Example.....: @count sql_id 0
+               @count username,module 0
+               @count sql_id,event 1
+               @count username,osuser,program,module,machine 0
+ Author......: Maicon Carneiro (dibiei.blog)
 */
 
 set lin 1000

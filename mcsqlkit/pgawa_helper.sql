@@ -1,3 +1,15 @@
+/*
+ Script......: pgawa_helper.sql
+ Description.: Day x hour matrix of PGA workarea executions from DBA_HIST_SQL_WORKAREA_HSTGRM.
+               Helper called by pgawa.sql, which defines _PGA_PASS_HELPER_COLUMN, _DIVISOR,
+               _COLUMN_ALIAS and _COL_NUM_FORMAT.
+ Syntax......: @pgawa_helper <DAYS> <INST_ID>
+ Parameters..: DAYS    - number of days back from today
+               INST_ID - instance number (0 = all instances)
+ Example.....: @pgawa_helper 7 0
+ Author......: Maicon Carneiro (dibiei.blog)
+*/
+
 set verify off
 set feedback off
 alter session set nls_date_format='dd/mm';
@@ -42,17 +54,17 @@ PROMP
 
 -- query
 with awr as (
-  select trunc(b.begin_interval_time) as begin_snap,
-         to_char(b.begin_interval_time, 'hh24') as hora,
+  select trunc(b.end_interval_time) as begin_snap,
+         to_char(b.end_interval_time, 'hh24') as hora,
          round(sum(&_PGA_PASS_HELPER_COLUMN) / sum(total_executions) * 100,4) as value_pct,
          sum(&_PGA_PASS_HELPER_COLUMN)/greatest(&_DIVISOR,1) as value 
   from dba_hist_sql_workarea_hstgrm a
   join dba_hist_snapshot b on (a.snap_id = b.snap_id and a.instance_number = b.instance_number and a.dbid = b.dbid)
   where 1=1
     and (&2 = 0 or b.instance_number = &2)
-    and b.begin_interval_time >= trunc(sysdate) - &1
-  group by trunc(b.begin_interval_time),
-           to_char(b.begin_interval_time, 'hh24')
+    and b.end_interval_time >= trunc(sysdate) - &1
+  group by trunc(b.end_interval_time),
+           to_char(b.end_interval_time, 'hh24')
 )
 
 SELECT TRUNC(begin_snap) snap_date,

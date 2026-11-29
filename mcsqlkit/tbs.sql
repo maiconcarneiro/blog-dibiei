@@ -1,3 +1,14 @@
+/*
+ Script......: tbs.sql
+ Description.: Tablespace usage from DBA_DATA_FILES and DBA_SEGMENTS: max size (considering
+               autoextend), currently allocated, used, free (GB) and % used per tablespace.
+ Syntax......: @tbs
+ Parameters..: none
+ Example.....: @tbs
+ Notes.......: Temporary tablespaces are not listed (see temp.sql).
+ Author......: Maicon Carneiro (dibiei.blog)
+*/
+
 set linesize 132
 set pages 105
 set pause off

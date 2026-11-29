@@ -1,3 +1,13 @@
+/*
+ Script......: im.sql
+ Description.: In-Memory overview: runs im_area.sql (In-Memory area), im_segments.sql (segments)
+               and im_jg.sql (Join Groups).
+ Syntax......: @im
+ Parameters..: none
+ Example.....: @im
+ Author......: Maicon Carneiro (dibiei.blog)
+*/
+
 PROMP
 PROM ===================================================================================
 PROMP In-Memory area

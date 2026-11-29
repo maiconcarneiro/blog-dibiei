@@ -1,5 +1,16 @@
--- 30/12/2023 - Maicon Carneiro - Created the script to display the TOP 20 AWR events
--- 25/04/2024 - Maicon Carneiro - Fixed the "% of Total" calculation and adjusted begin_snap_id
+/*
+ Script......: awr-topevent.sql
+ Description.: TOP 20 foreground wait events (plus DB CPU) between two AWR snapshots from DBA_HIST_SYSTEM_EVENT,
+               with waits, time waited, avg wait (ms) and % of DB time (Idle and System I/O classes excluded).
+ Syntax......: @awr-topevent <BEGIN_SNAP> <END_SNAP> <INST_ID>
+ Parameters..: BEGIN_SNAP - initial AWR snapshot id
+               END_SNAP   - final AWR snapshot id
+               INST_ID    - instance number (0 = all instances)
+ Example.....: @awr-topevent 1200 1210 0
+ History.....: 30/12/2023 - created the script to display the TOP 20 AWR events
+               25/04/2024 - fixed the "% of Total" calculation and adjusted begin_snap_id
+ Author......: Maicon Carneiro (dibiei.blog)
+*/
 
 -- get instance names
 column NODE new_value VNODE 

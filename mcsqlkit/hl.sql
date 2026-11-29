@@ -1,9 +1,13 @@
 /*
- Script to generate a matrix with the DB Node CPU Load Average (captured by AWR)
- Syntax: SQL>@load <Qty. Days> <Inst ID> (Where Inst ID = 0 sums all instances in the cluster)
- Example: SQL>@execs @execs c3bpu9sapxhpw 10 1 
- 
- Maicon Carneiro | Salvador-BA, 18/11/2022
+ Script......: hl.sql
+ Description.: Matrix (day x hour) with the DB node CPU load average captured by AWR
+               (DBA_HIST_OSSTAT, stat LOAD, max value per hour).
+ Syntax......: @hl <DAYS> <INST_ID>
+ Parameters..: DAYS    - number of days to look back (from trunc(sysdate))
+               INST_ID - instance number (0 = all instances)
+ Example.....: @hl 10 0
+ Created.....: 18/11/2022 (Salvador-BA)
+ Author......: Maicon Carneiro (dibiei.blog)
 */
 
 set verify off
@@ -52,15 +56,15 @@ PROMP
 
 -- query
 with awr as (
-  select a.snap_id, b.begin_interval_time as begin_snap,
+  select a.snap_id, b.end_interval_time as begin_snap,
 	     max(value) load_avg
 	from DBA_HIST_OSSTAT a
 	join dba_hist_snapshot b on (a.snap_id = b.snap_id and a.dbid = b.dbid and a.instance_number = b.instance_number)
 	where 1=1
 	and a.STAT_NAME = 'LOAD'
 	and (&2 = 0 or b.instance_number = &2)
-	and b.begin_interval_time >= trunc(sysdate) - &1
-	group by a.snap_id, b.begin_interval_time
+	and b.end_interval_time >= trunc(sysdate) - &1
+	group by a.snap_id, b.end_interval_time
 )
 SELECT TRUNC(begin_snap) snap_date,
  max (DECODE (TO_CHAR (begin_snap, 'hh24'), '00', load_avg, null)) "h0",

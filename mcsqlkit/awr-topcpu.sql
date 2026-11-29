@@ -1,3 +1,15 @@
+/*
+ Script......: awr-topcpu.sql
+ Description.: TOP 20 SQL statements by CPU time between two AWR snapshots,
+               with executions, % of total DB CPU, avg CPU/elapsed and buffer gets per execution.
+ Syntax......: @awr-topcpu <BEGIN_SNAP> <END_SNAP> <INST_ID>
+ Parameters..: BEGIN_SNAP - initial AWR snapshot id
+               END_SNAP   - final AWR snapshot id
+               INST_ID    - instance number (0 = all instances)
+ Example.....: @awr-topcpu 1200 1210 0
+ Author......: Maicon Carneiro (dibiei.blog)
+*/
+
 set feedback off
 set pages 50
 set head on

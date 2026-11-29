@@ -1,3 +1,13 @@
+/*
+ Script......: teste.sql
+ Description.: Test script for optional parameters: prints the first parameter via DBMS_OUTPUT,
+               or no_text_given when it is not provided.
+ Syntax......: @teste [TEXT]
+ Parameters..: TEXT - optional text
+ Example.....: @teste hello
+ Author......: Maicon Carneiro (dibiei.blog)
+*/
+
 set serveroutput on
 set ver off
 

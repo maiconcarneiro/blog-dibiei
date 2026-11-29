@@ -1,3 +1,15 @@
+/*
+ Script......: hseg_helper.sql
+ Description.: Helper called by the hseg* scripts (hseglr, hsegpr, hsegbusy...): matrix (day x hour) of an
+               AWR segment statistic (DBA_HIST_SEG_STAT) for an object, values above 1M shown as *nM*.
+               Requires _AWR_TOPSEG_DESCRIPTION and _AWR_TOPSEG_COLUMN defined by the caller.
+ Syntax......: @hseg_helper <OWNER> <OBJECT_NAME> <DAYS>
+ Parameters..: OWNER       - segment owner (case sensitive)
+               OBJECT_NAME - object name (case sensitive)
+               DAYS        - number of days to look back (from sysdate)
+ Example.....: @hseg_helper SOE CUSTOMERS 30
+ Author......: Maicon Carneiro (dibiei.blog)
+*/
 
 -- get the instance name
 @_query_dbid
@@ -45,8 +57,8 @@ set feedback ON
 with awr as (
 select o.obj#,
        o.dataobj#,
-       trunc(s.begin_interval_time) as begin_snap,
-       TO_CHAR (s.begin_interval_time, 'hh24') as snap_hour,
+       trunc(s.end_interval_time) as begin_snap,
+       TO_CHAR (s.end_interval_time, 'hh24') as snap_hour,
        sum(h.&_AWR_TOPSEG_COLUMN) as value
 from dba_hist_snapshot s
 join dba_hist_seg_stat h on (s.snap_id = h.snap_id and s.dbid = h.dbid and s.instance_number = h.instance_number)
@@ -59,8 +71,8 @@ where 1=1
   and h.dbid = (&_DBID)
 group by o.obj#,
        o.dataobj#,
-       trunc(s.begin_interval_time),
-       TO_CHAR (s.begin_interval_time, 'hh24')
+       trunc(s.end_interval_time),
+       TO_CHAR (s.end_interval_time, 'hh24')
 ), 
 matrix as (
 SELECT TRUNC(begin_snap) snap_date,

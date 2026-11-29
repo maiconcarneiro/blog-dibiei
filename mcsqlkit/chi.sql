@@ -1,3 +1,13 @@
+/*
+ Script......: chi.sql
+ Description.: Child cursors details of a SQL ID from GV$SQL: plan hash value, first load time, optimizer
+               mode/cost, number of non-default optimizer parameters, sharing flags, executions and avg elapsed (ms).
+ Syntax......: @chi <SQL_ID>
+ Parameters..: SQL_ID     - SQL identifier
+ Example.....: @chi 7h35uxf5uhmm1
+ Author......: Maicon Carneiro (dibiei.blog)
+*/
+
 set linesize 400
 set verify off
 col child_number heading "Child #" format 999

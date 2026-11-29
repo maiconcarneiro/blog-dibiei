@@ -1,10 +1,14 @@
 /*
- Script to generate a matrix with the wait count of a wait event
- Script: sp-waits.sql
- Generates a matrix with event waits per hour using STATSPACK metrics
- Syntax: SQL>@sp-waits '<event name>' <days> <instance number>
- 
- Maicon Carneiro | Salvador-BA, 23/05/2025
+ Script......: sp-waits.sql
+ Description.: Matrix (day x hour) with the number of waits of a wait event from STATSPACK (STATS$SYSTEM_EVENT).
+               Values over 1 million are shown as *N.NM*.
+ Syntax......: @sp-waits <EVENT_NAME> <DAYS> <INST_ID>
+ Parameters..: EVENT_NAME - exact wait event name (use quotes when it has spaces)
+               DAYS       - number of days
+               INST_ID    - instance number (0 = all instances)
+ Example.....: @sp-waits "log file sync" 7 0
+ Created.....: Salvador-BA, 23/05/2025
+ Author......: Maicon Carneiro (dibiei.blog)
 */
 
 set feedback off
@@ -40,6 +44,17 @@ col h23 format &&COL_NUM_FORMAT
 set feedback ON
 
 
+-- get the dbid subquery and the container name
+@_query_dbid
+
+-- get instance names
+column NODE new_value VNODE 
+column CNAME new_value VCNAME 
+SET termout off
+SELECT LISTAGG(instance_name, ',') WITHIN GROUP (ORDER BY inst_id) AS NODE FROM GV$INSTANCE WHERE (&3 = 0 or inst_id = &3);
+SELECT sys_context('USERENV','CON_NAME') as CNAME FROM dual;
+SET termout ON
+
 -- report summary
 PROMP
 PROMP Report....: History Event Waits per hour (STATSPACK)
@@ -52,7 +67,7 @@ PROMP
 
 with awr as (
 select
-  begin_snap,
+  end_snap as begin_snap,
   event_name,
   wait_class,
   '|' as x,
@@ -107,7 +122,7 @@ from (
 order by snap_id
 ) where snap_id > min_snap_id 
     and nvl(total_waits,1) > 0
-GROUP BY begin_snap,
+GROUP BY end_snap,
          event_name,
          wait_class
 ),

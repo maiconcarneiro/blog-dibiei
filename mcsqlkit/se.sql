@@ -1,3 +1,13 @@
+/*
+ Script......: se.sql
+ Description.: Active user sessions currently waiting on a given wait event (GV$SESSION joined to GV$SQL),
+               with plan hash value, child number, logon time and SQL execution start.
+ Syntax......: @se <EVENT_NAME>
+ Parameters..: EVENT_NAME - exact wait event name (use quotes when it has spaces)
+ Example.....: @se "db file sequential read"
+ Author......: Maicon Carneiro (dibiei.blog)
+*/
+
 set pagesize 1000
 set linesize 300
 col n format 99

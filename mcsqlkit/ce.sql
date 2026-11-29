@@ -1,3 +1,12 @@
+/*
+ Script......: ce.sql
+ Description.: Count of active user sessions grouped by SQL ID and current wait event from GV$SESSION.
+ Syntax......: @ce
+ Parameters..: none
+ Example.....: @ce
+ Author......: Maicon Carneiro (dibiei.blog)
+*/
+
 set lin 1000
 col event format a40 trunc
 select * from (

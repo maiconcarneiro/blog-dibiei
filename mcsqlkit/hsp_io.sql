@@ -1,3 +1,17 @@
+/*
+ Script......: hsp_io.sql
+ Description.: IO metrics history per day for a SQL_ID from AWR (DBA_HIST_SQLSTAT), per execution: disk
+               reads, IO wait, buffer gets, Exadata offload eligible/interconnect/return bytes, physical
+               and optimized read requests, CC/AP waits, CPU and elapsed time.
+ Syntax......: @hsp_io <SQL_ID> <DAYS> <INST_ID>
+ Parameters..: SQL_ID  - SQL identifier
+               DAYS    - number of days to look back (from trunc(sysdate))
+               INST_ID - instance number (0 = all instances)
+ Example.....: @hsp_io c3bpu9sapxhpw 30 0
+ Notes.......: DAYS and INST_ID are only shown in the summary, the day/instance filters
+               are commented out (whole AWR retention, all instances)
+ Author......: Maicon Carneiro (dibiei.blog)
+*/
 
 column NODE new_value VNODE 
 column CNAME new_value VCNAME 
@@ -43,8 +57,8 @@ col io_offload_return_bytes HEADING "IO Offload|Return (MB)" format 999,999,999.
 col CCWAIT         HEADING "CC Wait (ms)"        format 999,999.99
 col APWAIT         HEADING "AP Wait (ms)"        format 999,999.99
 select --plan_hash_value                                                                 as plan_hash_value,
-       trunc(b.begin_interval_time)                                                    as report_date,
-       to_char(min(b.begin_interval_time),'hh24:mi')                                   as min_time,
+       trunc(b.end_interval_time)                                                      as report_date,
+       to_char(min(b.end_interval_time),'hh24:mi')                                     as min_time,
        to_char(max(b.end_interval_time),'hh24:mi')                                     as max_time,
        sum(executions_delta)                                                           as Execs,
        sum(disk_reads_delta)                       / greatest(sum(executions_delta),1) as Disk_Reads,
@@ -66,8 +80,8 @@ join dba_hist_snapshot b on (a.dbid = b.dbid and a.snap_id = b.snap_id and a.ins
 where 1=1
 and sql_id in ('&1')
 -- and executions_delta > 0
---and b.begin_interval_time >= trunc(sysdate) - &2
+--and b.end_interval_time >= trunc(sysdate) - &2
 --and (&3 = 0 or b.instance_number = &3)
 --and b.dbid = (&_SUBQUERY_DBID)
-group by trunc(b.begin_interval_time)
+group by trunc(b.end_interval_time)
 order by report_date;

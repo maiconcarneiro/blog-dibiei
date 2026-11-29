@@ -1,3 +1,13 @@
+/*
+ Script......: longops.sql
+ Description.: Active long operations from GV$SESSION_LONGOPS with start time, elapsed minutes,
+               minutes remaining and percent of work done.
+ Syntax......: @longops
+ Parameters..: none
+ Example.....: @longops
+ Author......: Maicon Carneiro (dibiei.blog)
+*/
+
 set linesize 300
 set pagesize 500
 col sid format 99999

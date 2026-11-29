@@ -1,3 +1,12 @@
+/*
+ Script......: topsession_io.sql
+ Description.: TOP 10 sessions by physical reads (GV$SESS_IO) with the % of the total.
+ Syntax......: @topsession_io
+ Parameters..: none
+ Example.....: @topsession_io
+ Author......: Maicon Carneiro (dibiei.blog)
+*/
+
 with session_io as (
 select/*+ materialize */ 
       inst_id,

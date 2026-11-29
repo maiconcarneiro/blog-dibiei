@@ -1,9 +1,14 @@
 /*
- Script to generate a matrix with the SQL ID execution count per day and hour
- Syntax: SQL>@execs <SQL_ID> <Qty. Days> <Inst ID> (Where Inst ID = 0 sums all instances in the cluster)
- Example: SQL>@execs @execs c3bpu9sapxhpw 10 1 
- 
- Maicon Carneiro | Salvador-BA, 11/11/2022
+ Script......: execs2.sql
+ Description.: Matrix (day x hour) with the execution count of a SQL_ID from AWR (DBA_HIST_SQLSTAT),
+               values shown in thousands of executions (older variant of awr-execs.sql).
+ Syntax......: @execs2 <SQL_ID> <DAYS> <INST_ID>
+ Parameters..: SQL_ID  - SQL identifier
+               DAYS    - number of days to look back (from trunc(sysdate))
+               INST_ID - instance number (0 = all instances)
+ Example.....: @execs2 c3bpu9sapxhpw 10 1
+ Created.....: 11/11/2022 (Salvador-BA)
+ Author......: Maicon Carneiro (dibiei.blog)
 */
 
 set verify off
@@ -55,7 +60,7 @@ PROMP Values are multiples of 1.000 (example: 250 = 250.000 / 2.500 = 2.500.000)
 
 -- query
 with awr as (
-  select a.sql_id, a.snap_id, b.begin_interval_time as begin_snap,
+  select a.sql_id, a.snap_id, b.end_interval_time as begin_snap,
 	     round(sum(executions_delta)/1000)                                           as execs,
 	     sum(elapsed_time_delta/1000) / greatest(sum(executions_delta),1) as Elapsed_Time
 	from dba_hist_sqlstat a
@@ -64,8 +69,8 @@ with awr as (
 	and sql_id in ('&1')
 	--and executions_delta > 0
 	and (&3 = 0 or b.instance_number = &3)
-	and b.begin_interval_time >= trunc(sysdate) - &2
-	group by a.sql_id, a.snap_id, b.begin_interval_time
+	and b.end_interval_time >= trunc(sysdate) - &2
+	group by a.sql_id, a.snap_id, b.end_interval_time
 )
 SELECT TRUNC(begin_snap) snap_date,
  SUM (DECODE (TO_CHAR (begin_snap, 'hh24'), '00', execs, null)) "h0",

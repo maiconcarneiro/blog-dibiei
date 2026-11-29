@@ -1,22 +1,14 @@
 /*
-  script: sta.sql
-  This script can create a SQL Tuning Advisor task and run it in background using Oracle Schduler
-
-  The script will try to create the task using the Cursor Cache when possible. 
-  If SQL_ID is not present in the Cursor Cache, the script will use AWR automatically.
-
-  Syntax:
-  @sta <SQL_ID>
-
-
-  Maicon Carneiro | dibiei.blog
-
-   Date       Author             | History
- ----------- -------------------- ------------------------------------------------------------------------
- 2022/11/04 | Maicon Carneiro    | Script sta.sql created supporting Cursor Cache only
- 2022/04/24 | Maicon Carneiro    | Script sta2.sql created supporting AWR only and requiring snapshots to be passed in parameters
- 2024/11/13 | Maicon Carneiro    | Script sta.sql enhaced to include the AWR funcionality in dynamic way.
-
+ Script......: sta.sql
+ Description.: Creates a SQL Tuning Advisor task for a SQL_ID (from the Cursor Cache when present, otherwise from
+               AWR using the last two snapshots of the SQL) and runs it in background with a scheduler job.
+ Syntax......: @sta <SQL_ID>
+ Parameters..: SQL_ID - SQL id to tune
+ Example.....: @sta a6gfw65g1ggum
+ History.....: 2022/11/04 - Script sta.sql created supporting Cursor Cache only
+               2022/04/24 - Script sta2.sql created supporting AWR only and requiring snapshots to be passed in parameters
+               2024/11/13 - Script sta.sql enhaced to include the AWR funcionality in dynamic way
+ Author......: Maicon Carneiro (dibiei.blog)
 */
 
 PROMP

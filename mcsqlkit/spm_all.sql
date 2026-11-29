@@ -1,3 +1,13 @@
+/*
+ Script......: spm_all.sql
+ Description.: Lists all SQL Plan Baselines (DBA_SQL_PLAN_BASELINES): signature, handle, plan name, origin,
+               created/modified, enabled, accepted, adaptive and the plan hash value of each baseline.
+ Syntax......: @spm_all
+ Parameters..: none
+ Example.....: @spm_all
+ Author......: Maicon Carneiro (dibiei.blog)
+*/
+
 SET VERIFY OFF
 SET LINESIZE 400
 SET PAGESIZE 500

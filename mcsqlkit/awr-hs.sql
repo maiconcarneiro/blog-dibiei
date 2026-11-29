@@ -1,14 +1,15 @@
 /*
- Script to query metrics from AWR for an specific SQL ID
- Syntax: @hs2 <SQL_ID> <QT. DAYS> <INST ID>
-  
-  Examples:
-   @hs2 29qp10usqkqh0 30 0
-   @hs2 29qp10usqkqh0 15 1
-
- Author: Maicon Carneiro | dibiei.blog
+ Script......: awr-hs.sql
+ Description.: History per day of a SQL ID from AWR DBA_HIST_SQLSTAT: first/last snapshot time, number of
+               plans, executions and avg buffer gets, disk reads, rows, CPU and elapsed time (ms) per execution.
+ Syntax......: @awr-hs <SQL_ID> <DAYS> <INST_ID>
+ Parameters..: SQL_ID     - SQL identifier
+               DAYS       - number of days to report (since trunc(sysdate) - DAYS)
+               INST_ID    - instance number (0 = all instances)
+ Example.....: @awr-hs 29qp10usqkqh0 30 0
+               @awr-hs 29qp10usqkqh0 15 1
+ Author......: Maicon Carneiro (dibiei.blog)
 */
-
 
 column NODE new_value VNODE 
 column CNAME new_value VCNAME 
@@ -48,8 +49,8 @@ col phvs         HEADING "PHVs"                  format 999
 col writes_mbytes   HEADING "(Writes MBytes)"      format 999,999,999,999
 
 select sql_id,
- trunc(b.begin_interval_time)                                     as report_date,
- to_char(min(b.begin_interval_time),'hh24:mi')                    as begin,
+ trunc(b.end_interval_time)                                       as report_date,
+ to_char(min(b.end_interval_time),'hh24:mi')                      as begin,
  to_char(max(b.end_interval_time),'hh24:mi')                      as end,
  count(distinct(PLAN_HASH_VALUE))                                 as phvs,
  sum(executions_delta)                                            as Execs,
@@ -63,7 +64,7 @@ select sql_id,
 where 1=1
   and sql_id in ('&1')
   --and executions_delta > 0
-  and b.begin_interval_time >= trunc(sysdate) - &2
+  and b.end_interval_time >= trunc(sysdate) - &2
   and (&3 = 0 or b.instance_number = &3)
-group by sql_id, trunc(b.begin_interval_time)
+group by sql_id, trunc(b.end_interval_time)
 order by 2;

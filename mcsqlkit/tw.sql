@@ -1,3 +1,11 @@
+/*
+ Script......: tw.sql
+ Description.: Shows the SQL text (first 4000 chars) of a SQL_ID from AWR (DBA_HIST_SQLTEXT).
+ Syntax......: @tw <SQL_ID>
+ Parameters..: SQL_ID - SQL identifier
+ Example.....: @tw g81cbrq5yamf5
+ Author......: Maicon Carneiro (dibiei.blog)
+*/
 
 set feedback off
 set heading off

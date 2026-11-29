@@ -1,3 +1,15 @@
+/*
+ Script......: sp-topcpu.sql
+ Description.: TOP 20 SQL statements by CPU time between two STATSPACK snapshots (STATS$SQL_SUMMARY),
+               with executions, % of total DB CPU, avg CPU/elapsed and buffer gets per execution.
+ Syntax......: @sp-topcpu <BEGIN_SNAP> <END_SNAP> <INST_ID>
+ Parameters..: BEGIN_SNAP - initial Statspack snapshot id
+               END_SNAP   - final Statspack snapshot id
+               INST_ID    - instance number (0 = all instances)
+ Example.....: @sp-topcpu 1200 1210 0
+ Author......: Maicon Carneiro (dibiei.blog)
+*/
+
 set feedback off
 set pages 50
 set head on

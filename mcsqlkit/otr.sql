@@ -1,4 +1,13 @@
--- shows Open Transactions in Rollback state
+/*
+ Script......: otr.sql
+ Description.: Open transactions in ROLLBACK state in the local instance (V$TRANSACTION, V$SESSION, V$ROLLNAME)
+               with undo records/blocks still used, start time and session info.
+ Syntax......: @otr
+ Parameters..: none
+ Example.....: @otr
+ Author......: Maicon Carneiro (dibiei.blog)
+*/
+
 SELECT
     s.sid,
     s.serial#,

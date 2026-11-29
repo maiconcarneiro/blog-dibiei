@@ -1,3 +1,15 @@
+/*
+ Script......: sp-he.sql
+ Description.: History per day of a wait event from STATSPACK (STATS$SYSTEM_EVENT): background, foreground
+               and total waits with average, min and max wait time.
+ Syntax......: @sp-he <EVENT_NAME> <DAYS> <INST_ID>
+ Parameters..: EVENT_NAME - exact wait event name (use quotes when it has spaces)
+               DAYS       - number of days
+               INST_ID    - instance number (0 = all instances)
+ Example.....: @sp-he "log file sync" 7 0
+ Author......: Maicon Carneiro (dibiei.blog)
+*/
+
 set verify off
 set feedback off
 alter session set nls_date_format='yyyy-mm-dd';
@@ -33,7 +45,7 @@ PROMP
 set feedback on
 
 select
-  trunc(begin_snap) as begin_snap,
+  trunc(end_snap) as begin_snap,
   event_name,
   wait_class,
   '|' as x,
@@ -89,7 +101,7 @@ from (
 order by snap_id
 ) where snap_id > min_snap_id 
         and nvl(total_waits,1) > 0
-GROUP BY trunc(begin_snap),
+GROUP BY trunc(end_snap),
          event_name,
          wait_class
 ORDER BY 1;

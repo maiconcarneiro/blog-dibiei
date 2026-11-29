@@ -1,8 +1,13 @@
 /*
- Maicon Carneiro - 30/12/2023
- script : topreads.sql
- syntax: @topreads <begin snap> <end snap> <inst id>
- example: @topreads 141817 141821 1 (inst id = 0 to consider the whole cluster)
+ Script......: awr-topreads.sql
+ Description.: TOP 20 SQL statements by disk physical reads between two AWR snapshots, with executions,
+               reads per execution, % of total physical reads, elapsed time and % CPU / % IO.
+ Syntax......: @awr-topreads <BEGIN_SNAP> <END_SNAP> <INST_ID>
+ Parameters..: BEGIN_SNAP - initial AWR snapshot id
+               END_SNAP   - final AWR snapshot id
+               INST_ID    - instance number (0 = all instances)
+ Example.....: @awr-topreads 141817 141821 1
+ Author......: Maicon Carneiro (dibiei.blog)
 */
 
 set verify off

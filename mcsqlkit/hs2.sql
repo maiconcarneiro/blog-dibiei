@@ -1,12 +1,14 @@
 /*
- Script to query metrics from AWR + Cursor Cache for an specific SQL ID
- Syntax: @hs2 <SQL_ID> <QT. DAYS> <INST ID>
-  
-  Examples:
-   @hs2 29qp10usqkqh0 30 0
-   @hs2 29qp10usqkqh0 15 1
-
- Author: Maicon Carneiro | dibiei.blog
+ Script......: hs2.sql
+ Description.: History of a SQL_ID per day from AWR (DBA_HIST_SQLSTAT) plus the current cursor cache
+               (GV$SQL) totals: executions, plan count and averages per execution.
+ Syntax......: @hs2 <SQL_ID> <DAYS> <INST_ID>
+ Parameters..: SQL_ID  - SQL identifier
+               DAYS    - number of days to look back (from trunc(sysdate))
+               INST_ID - instance number (0 = all instances)
+ Example.....: @hs2 29qp10usqkqh0 30 0
+               @hs2 29qp10usqkqh0 15 1
+ Author......: Maicon Carneiro (dibiei.blog)
 */
 
 SET FEEDBACK OFF
@@ -52,8 +54,8 @@ PROMP
 -- query
 select 'AWR' as source,
  sql_id,
- trunc(b.begin_interval_time)                                     as report_date,
- to_char(min(b.begin_interval_time),'hh24:mi')                    as start_time,
+ trunc(b.end_interval_time)                                       as report_date,
+ to_char(min(b.end_interval_time),'hh24:mi')                      as start_time,
  to_char(max(b.end_interval_time),'hh24:mi')                      as end_time,
  count(distinct(PLAN_HASH_VALUE))                                 as plan_count,
  sum(executions_delta)                                            as Execs,
@@ -67,9 +69,9 @@ select 'AWR' as source,
 where 1=1
   and sql_id = '&1'
   and executions_delta > 0
-  and b.begin_interval_time >= trunc(sysdate) - &2
+  and b.end_interval_time >= trunc(sysdate) - &2
   and (&3 = 0 or b.instance_number = &3)
-group by sql_id, trunc(b.begin_interval_time)
+group by sql_id, trunc(b.end_interval_time)
 union all
 select 'Cache' as source,
        sql_id,

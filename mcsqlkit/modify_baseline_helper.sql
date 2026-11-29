@@ -1,10 +1,18 @@
 /*
- Maicon Carneiro - 31/12/2023
- Script: modify_baseline_helper.sql 
- Syntax: @modify_baseline_helper <SQL Handle> <Plan Name> <Attr Name> <Attr Value>
- 
- This script change some SPM Plan attribute using ALTER_SQL_PLAN_BASELINE procedure.
+ Script......: modify_baseline_helper.sql
+ Description.: Changes an attribute of a SQL Plan Baseline using DBMS_SPM.ALTER_SQL_PLAN_BASELINE
+               and prints the previous and current values.
+               Helper called by plan_enable.sql and plan_disable.sql.
+ Syntax......: @modify_baseline_helper <SQL_HANDLE> <PLAN_NAME> <ATTR_NAME> <ATTR_VALUE>
+ Parameters..: SQL_HANDLE - SQL handle of the baseline
+               PLAN_NAME  - plan name of the baseline
+               ATTR_NAME  - attribute name (ENABLED, FIXED, AUTOPURGE, ...)
+               ATTR_VALUE - new attribute value
+ Example.....: @modify_baseline_helper SQL_7a1b2c3d4e5f6a7b SQL_PLAN_7n6k2wj7aw0vb5c7a1e2f ENABLED NO
+ Created.....: 31/12/2023
+ Author......: Maicon Carneiro (dibiei.blog)
 */
+
 PROMP 
 SET FEEDBACK OFF;
 SET SERVEROUTPUT ON;

@@ -1,13 +1,13 @@
 /*
- script: awr-sysstat-d.sql
- author: Maicon Carneiro (dibiei.blog)
-
- description: History of a SYSSTAT statistic per day: total, per second and per transaction. Bytes are shown in MBytes.
- Source.: AWR (DBA_HIST_SYSSTAT)
- inst_id = 0 for all instances (cluster), or the instance number.
-
- usage..: SQL> @awr-sysstat-d <statistic> <days> <inst_id>
- example: SQL> @awr-sysstat-d "user commits" 7 0
+ Script......: awr-sysstat-d.sql
+ Description.: History per day of a SYSSTAT statistic from AWR DBA_HIST_SYSSTAT: total, per second and per
+               transaction. Bytes are shown in MBytes.
+ Syntax......: @awr-sysstat-d <STATISTIC> <DAYS> <INST_ID>
+ Parameters..: STATISTIC  - statistic name (V$SYSSTAT.NAME)
+               DAYS       - number of days to report (since trunc(sysdate) - DAYS)
+               INST_ID    - instance number (0 = all instances)
+ Example.....: @awr-sysstat-d "user commits" 7 0
+ Author......: Maicon Carneiro (dibiei.blog)
 */
 
 set linesize 400
@@ -78,7 +78,7 @@ awr as (
      and s.end_interval_time >= trunc(sysdate)-&2
 	 and (&3 = 0 or m.instance_number = &3)
 )
-select  trunc(begin_interval_time) as snap_time
+select  trunc(end_interval_time) as snap_time
        ,name
        ,sum(value_delta/bytes_factor) as value_delta
        ,round(sum(value_delta/bytes_factor) / greatest(sum(elapsed_secs)/count(distinct s.instance_number),1) ,2) as value_per_sec
@@ -87,5 +87,5 @@ select  trunc(begin_interval_time) as snap_time
   from awr s
   join transactions t on (s.snap_id = t.snap_id and s.dbid = t.dbid and s.instance_number = t.instance_number)
  where begin_interval_time is not null
-group by trunc(begin_interval_time), name
+group by trunc(end_interval_time), name
 order by snap_time;

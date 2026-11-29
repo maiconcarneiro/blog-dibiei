@@ -1,3 +1,14 @@
+/*
+ Script......: session_event.sql
+ Description.: Session info plus the non-idle wait events of one session from GV$SESSION_EVENT:
+               total waits, time waited, average wait and percentage of the session total.
+ Syntax......: @session_event <INST_ID> <SID>
+ Parameters..: INST_ID - instance number of the session
+               SID     - session id
+ Example.....: @session_event 1 1234
+ Author......: Maicon Carneiro (dibiei.blog)
+*/
+
 set linesize 400
 set pages 50
 col wait_class format a20

@@ -1,9 +1,12 @@
 /*
- Maicon Carneiro - 18/01/2023
- script: plan_accept.sql
- Syntax: @plan_accept <Plan Baseline Name>
- 
- gets the SQL_HANDLE of the PLAN_NAME and executes the "dbms_spm.evolve_sql_plan_baseline" procedure skipping the EVOLVE step.
+ Script......: plan_accept.sql
+ Description.: Accepts a SQL Plan Baseline: gets the SQL_HANDLE of the plan name and runs
+               DBMS_SPM.EVOLVE_SQL_PLAN_BASELINE with VERIFY=NO and COMMIT=YES (skips the verification step).
+ Syntax......: @plan_accept <PLAN_NAME>
+ Parameters..: PLAN_NAME - SQL Plan Baseline plan name
+ Example.....: @plan_accept SQL_PLAN_7n6k2wj7aw0vb5c7a1e2f
+ Created.....: 18/01/2023
+ Author......: Maicon Carneiro (dibiei.blog)
 */
 
 SET TERMOUT OFF

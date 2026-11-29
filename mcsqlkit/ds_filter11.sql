@@ -1,15 +1,15 @@
 /*
- Script to query metrics from GV$SQL using different combinations of SELECT/GROUP BY and WHERE
- Syntax: @ds_filter <GROUP BY COLUMNS> <FILTER EXPRESSION> <ORDER BY COLUMNS>
-  
-  Examples:
-   @ds_filter plan_hash_value "sql_id='g81cbrq5yamf5' 1
-   @ds_filter sql_id,plan_hash_value module='New Orders' 1,2
-
- Tip: Use double quotes for multiple filter, example:
-   @ds_filter sql_id "parsing_schema_name='SOE' and executions>5000" 0 2
-
- Author: Maicon Carneiro | dibiei.blog
+ Script......: ds_filter11.sql
+ Description.: Statistics from GV$SQL (avg per execution) for any GROUP BY / WHERE / ORDER BY combination.
+               Version for 11g (called by ds.sql), without direct reads and application wait time.
+ Syntax......: @ds_filter11 <GROUP_BY> <FILTER> <ORDER_BY>
+ Parameters..: GROUP_BY   - comma separated list of GV$SQL columns to group by
+               FILTER     - WHERE expression on GV$SQL (use double quotes when it has spaces)
+               ORDER_BY   - ORDER BY expression (column positions or names)
+ Example.....: @ds_filter11 plan_hash_value "sql_id='g81cbrq5yamf5'" 1
+               @ds_filter11 sql_id,plan_hash_value "module='New Orders'" 1,2
+               @ds_filter11 sql_id "parsing_schema_name='SOE' and executions>5000" 2
+ Author......: Maicon Carneiro (dibiei.blog)
 */
 
 -- report summary

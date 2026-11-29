@@ -1,3 +1,12 @@
+/*
+ Script......: t.sql
+ Description.: Shows the full SQL text (SQL_FULLTEXT) of a SQL_ID from the cursor cache (GV$SQL).
+ Syntax......: @t <SQL_ID>
+ Parameters..: SQL_ID - SQL identifier
+ Example.....: @t g81cbrq5yamf5
+ Author......: Maicon Carneiro (dibiei.blog)
+*/
+
 set feedback off
 set heading off
 set verify off

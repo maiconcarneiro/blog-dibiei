@@ -1,16 +1,15 @@
 /*
- Script: create_sqlpatch_hint.sql
- Available here: https://github.com/maiconcarneiro/blog-dibiei/blob/main/create_sqlpatch_hint.sql
-
- This script can create a SQL Patch for an SQL ID using the specified hint.
- The code was adjusted and tested to work properly in versions from 11.2 to 19c.
- The script will search the SQL_TEXT for the SQL_ID in CursorCache, AWR and STS respectivelly.
- You can disable the AWR and or STS option chaning the vUseAWR and vUseSTS variables.
-
- Syntax:
-  @create_sqlpatch_hint <SQL_ID>  'Hints here'
-
- Author: Maicon Carneiro  (dibiei.blog)
+ Script......: create_sqlpatch_hint.sql
+ Description.: Creates a SQL Patch named SQLPatch_<SQL_ID> with the given hint(s). The SQL text is searched in
+               the Cursor Cache, AWR and SQL Tuning Sets respectively. An existing patch with the same name is dropped.
+ Syntax......: @create_sqlpatch_hint <SQL_ID> <HINT_TEXT>
+ Parameters..: SQL_ID     - SQL identifier
+               HINT_TEXT  - hint(s) to apply, quoted
+ Example.....: @create_sqlpatch_hint 7h35uxf5uhmm1 'GATHER_PLAN_STATISTICS'
+ Notes.......: tested from 11.2 to 19c. AWR search requires the Diagnostics Pack, disable it with
+               vUseAWR (and STS with vUseSTS) in the script.
+               Available here: https://github.com/maiconcarneiro/blog-dibiei/blob/main/create_sqlpatch_hint.sql
+ Author......: Maicon Carneiro (dibiei.blog)
 */
 
 PROMP

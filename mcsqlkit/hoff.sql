@@ -1,3 +1,14 @@
+/*
+ Script......: hoff.sql
+ Description.: History of a SQL_ID per day from AWR (DBA_HIST_SQLSTAT) with Exadata Smart Scan info:
+               executions, averages per execution, offload eligibility (Yes/No) and IO saved %.
+ Syntax......: @hoff <SQL_ID> <DAYS>
+ Parameters..: SQL_ID - SQL identifier
+               DAYS   - number of days to look back (from trunc(sysdate))
+ Example.....: @hoff c3bpu9sapxhpw 30
+ Author......: Maicon Carneiro (dibiei.blog)
+*/
+
 SET FEEDBACK OFF
 ALTER SESSION SET NLS_DATE_FORMAT='YYYY-MM-DD';
 SET VERIFY OFF
@@ -20,8 +31,8 @@ col offload        HEADING  "(Offload)"            format a10
 col io_saved_perc  HEADING  "(IO Saved %)"         format 999,999.99
 
 select sql_id,
-trunc(b.begin_interval_time) report_date,
-to_char(min(b.begin_interval_time),'hh24:mi:ss')    as start_time,
+trunc(b.end_interval_time) report_date,
+to_char(min(b.end_interval_time),'hh24:mi:ss')      as start_time,
 to_char(max(b.end_interval_time),'hh24:mi:ss')      as end_time,
 count(distinct(PLAN_HASH_VALUE)) as plan_count,
 sum(executions_delta)                                            as Execs,
@@ -39,6 +50,6 @@ join dba_hist_snapshot b on (a.snap_id = b.snap_id and a.instance_number = b.ins
 where 1=1
 and sql_id in ('&1')
 and executions_delta > 0
-and b.begin_interval_time >= trunc(sysdate) - &2
-group by sql_id, trunc(b.begin_interval_time)
+and b.end_interval_time >= trunc(sysdate) - &2
+group by sql_id, trunc(b.end_interval_time)
 order by 2;

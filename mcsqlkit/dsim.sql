@@ -1,3 +1,13 @@
+/*
+ Script......: dsim.sql
+ Description.: Cursor cache (GV$SQL) statistics for one SQL_ID per plan hash value: executions,
+               buffer gets, CPU, user IO wait and elapsed time per execution plus In-Memory scan totals.
+ Syntax......: @dsim <SQL_ID>
+ Parameters..: SQL_ID - SQL identifier
+ Example.....: @dsim c3bpu9sapxhpw
+ Author......: Maicon Carneiro (dibiei.blog)
+*/
+
 PROMP
 PROMP Metric....: Statistics from GV$SQL (avg per exec)
 PROMP Filter....: &2

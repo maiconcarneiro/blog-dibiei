@@ -1,9 +1,12 @@
 /*
- Maicon Carneiro - 31/12/2023
- script: plan_disable.sql
- Syntax: @plan_disable <Plan Baseline Name>
- 
- gets the SQL_HANDLE of the PLAN_NAME and calls the modify_baseline_helper script
+ Script......: plan_disable.sql
+ Description.: Disables a SQL Plan Baseline (ENABLED = NO): gets the SQL_HANDLE of the plan name
+               and calls modify_baseline_helper.sql.
+ Syntax......: @plan_disable <PLAN_NAME>
+ Parameters..: PLAN_NAME - SQL Plan Baseline plan name
+ Example.....: @plan_disable SQL_PLAN_7n6k2wj7aw0vb5c7a1e2f
+ Created.....: 31/12/2023
+ Author......: Maicon Carneiro (dibiei.blog)
 */
 
 SET TERMOUT OFF

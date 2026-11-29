@@ -1,9 +1,10 @@
 /*
- Script to generate a matrix with the first snap_id of every hour in the AWR
- Syntax: SQL>@snaps <Qty. Days>
- Example: SQL>@snaps 30
- 
- Maicon Carneiro (dibiei.blog) | Salvador-BA, 23/11/2022
+ Script......: awr-snaps.sql
+ Description.: Matrix (day x hour) with the first AWR snapshot id of every hour from DBA_HIST_SNAPSHOT.
+ Syntax......: @awr-snaps <DAYS>
+ Parameters..: DAYS       - number of days to report (since trunc(sysdate) - DAYS)
+ Example.....: @awr-snaps 30
+ Author......: Maicon Carneiro (dibiei.blog)
 */
 
 set verify off

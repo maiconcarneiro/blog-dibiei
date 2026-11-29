@@ -1,6 +1,17 @@
--- 30/12/2023 - Maicon Carneiro - Created the script to display the TOP 20 AWR events
--- 25/04/2024 - Maicon Carneiro - Fixed the "% of Total" calculation and adjusted begin_snap_id
--- 23/05/2023 - Maicon Carneiro - Script "sp-topevent" created based on "topevent" and adapted to use STATSPACK
+/*
+ Script......: sp-topevent.sql
+ Description.: TOP 20 foreground wait events (plus DB CPU) between two STATSPACK snapshots (STATS$SYSTEM_EVENT,
+               STATS$SYS_TIME_MODEL): waits, time waited, average wait and % of DB time.
+ Syntax......: @sp-topevent <BEGIN_SNAP> <END_SNAP> <INST_ID>
+ Parameters..: BEGIN_SNAP - initial Statspack snapshot id
+               END_SNAP   - final Statspack snapshot id
+               INST_ID    - instance number (0 = all instances)
+ Example.....: @sp-topevent 1200 1210 0
+ History.....: 30/12/2023 - Created the script to display the TOP 20 AWR events
+               25/04/2024 - Fixed the "% of Total" calculation and adjusted begin_snap_id
+               23/05/2023 - Script "sp-topevent" created based on "topevent" and adapted to use STATSPACK
+ Author......: Maicon Carneiro (dibiei.blog)
+*/
 
 set feedback off
 set pagesize 40

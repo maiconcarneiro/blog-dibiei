@@ -1,3 +1,13 @@
+/*
+ Script......: topseg_helper_validate.sql
+ Description.: Helper called by sp-topseg_helper.sql and sp-topseg_helper_sysstat.sql: prints an
+               error when the column in _AWR_TOPSEG_COLUMN is not supported with STATSPACK.
+ Syntax......: @topseg_helper_validate
+ Parameters..: none (uses the _AWR_TOPSEG_COLUMN substitution variable)
+ Example.....: @topseg_helper_validate
+ Author......: Maicon Carneiro (dibiei.blog)
+*/
+
 set feedback off;
 set serveroutput on;
 begin

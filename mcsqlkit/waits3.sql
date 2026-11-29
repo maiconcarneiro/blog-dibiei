@@ -1,8 +1,14 @@
 /*
- Script to generate a matrix with the wait count of a wait event
- Syntax: SQL>@waits <days> '<event name>'
- 
- Maicon Carneiro | Salvador-BA, 10/11/2022
+ Script......: waits3.sql
+ Description.: Matrix (day x hour) with the wait count of a wait event for the last N days, from
+               AWR (DBA_HIST_SYSTEM_EVENT), showing values over 1 million as M.
+ Syntax......: @waits3 "<EVENT_NAME>" <DAYS> <INST_ID>
+ Parameters..: EVENT_NAME - wait event name
+               DAYS       - number of days to report
+               INST_ID    - instance number (0 = all instances)
+ Example.....: @waits3 "log file sync" 7 0
+ Notes.......: Created 10/11/2022 (Salvador-BA)
+ Author......: Maicon Carneiro (dibiei.blog)
 */
 
 set verify off
@@ -39,6 +45,14 @@ col h23 format &&COL_NUM_FORMAT JUSTIFY RIGHT
 set feedback ON
 
 
+-- get instance names
+column NODE new_value VNODE 
+column CNAME new_value VCNAME 
+SET termout off
+SELECT LISTAGG(instance_name, ',') WITHIN GROUP (ORDER BY inst_id) AS NODE FROM GV$INSTANCE WHERE (&3 = 0 or inst_id = &3);
+SELECT sys_context('USERENV','CON_NAME') as CNAME FROM dual;
+SET termout ON
+
 -- report summary
 PROMP
 PROMP Metric....: Waits Count
@@ -50,13 +64,12 @@ PROMP
 
 with awr as (
 select
-  begin_snap,
+  end_snap,
   SUM(total_waits) AS total_waits
 from (
 select
   s.instance_number inst_id,
   s.snap_id,
-  s.begin_interval_time begin_snap,
   s.end_interval_time end_snap,
   total_waits-lag(total_waits, 1, total_waits) over
    (partition by s.startup_time, s.instance_number, stats.event_name order by s.snap_id) total_waits,
@@ -70,41 +83,41 @@ from (
   and stats.snap_id=s.snap_id
   and stats.dbid=s.dbid
   and s.dbid = (&_DBID)
-  and s.begin_interval_time >= trunc(sysdate) - &2
+  and s.end_interval_time >= trunc(sysdate) - &2
   and (&3 = 0 or s.instance_number = &3) 
 order by snap_id
 ) where snap_id > min_snap_id 
     and nvl(total_waits,1) > 0
-GROUP BY begin_snap
+GROUP BY end_snap
 ),
 matrix as (
-SELECT TRUNC(begin_snap) snap_date,
- SUM (DECODE (TO_CHAR (begin_snap, 'hh24'), '00', total_waits, null)) h0,
- SUM (DECODE (TO_CHAR (begin_snap, 'hh24'), '01', total_waits, null)) h1,
- SUM (DECODE (TO_CHAR (begin_snap, 'hh24'), '02', total_waits, null)) h2,
- SUM (DECODE (TO_CHAR (begin_snap, 'hh24'), '03', total_waits, null)) h3,
- SUM (DECODE (TO_CHAR (begin_snap, 'hh24'), '04', total_waits, null)) h4,
- SUM (DECODE (TO_CHAR (begin_snap, 'hh24'), '05', total_waits, null)) h5,
- SUM (DECODE (TO_CHAR (begin_snap, 'hh24'), '06', total_waits, null)) h6,
- SUM (DECODE (TO_CHAR (begin_snap, 'hh24'), '07', total_waits, null)) h7,
- SUM (DECODE (TO_CHAR (begin_snap, 'hh24'), '08', total_waits, null)) h8,
- SUM (DECODE (TO_CHAR (begin_snap, 'hh24'), '09', total_waits, null)) h9,
- SUM (DECODE (TO_CHAR (begin_snap, 'hh24'), '10', total_waits, null)) h10,
- SUM (DECODE (TO_CHAR (begin_snap, 'hh24'), '11', total_waits, null)) h11,
- SUM (DECODE (TO_CHAR (begin_snap, 'hh24'), '12', total_waits, null)) h12,
- SUM (DECODE (TO_CHAR (begin_snap, 'hh24'), '13', total_waits, null)) h13,
- SUM (DECODE (TO_CHAR (begin_snap, 'hh24'), '14', total_waits, null)) h14,
- SUM (DECODE (TO_CHAR (begin_snap, 'hh24'), '15', total_waits, null)) h15,
- SUM (DECODE (TO_CHAR (begin_snap, 'hh24'), '16', total_waits, null)) h16,
- SUM (DECODE (TO_CHAR (begin_snap, 'hh24'), '17', total_waits, null)) h17,
- SUM (DECODE (TO_CHAR (begin_snap, 'hh24'), '18', total_waits, null)) h18,
- SUM (DECODE (TO_CHAR (begin_snap, 'hh24'), '19', total_waits, null)) h19,
- SUM (DECODE (TO_CHAR (begin_snap, 'hh24'), '20', total_waits, null)) h20,
- SUM (DECODE (TO_CHAR (begin_snap, 'hh24'), '21', total_waits, null)) h21,
- SUM (DECODE (TO_CHAR (begin_snap, 'hh24'), '22', total_waits, null)) h22,
- SUM (DECODE (TO_CHAR (begin_snap, 'hh24'), '23', total_waits, null)) h23
+SELECT TRUNC(end_snap) snap_date,
+ SUM (DECODE (TO_CHAR (end_snap, 'hh24'), '00', total_waits, null)) h0,
+ SUM (DECODE (TO_CHAR (end_snap, 'hh24'), '01', total_waits, null)) h1,
+ SUM (DECODE (TO_CHAR (end_snap, 'hh24'), '02', total_waits, null)) h2,
+ SUM (DECODE (TO_CHAR (end_snap, 'hh24'), '03', total_waits, null)) h3,
+ SUM (DECODE (TO_CHAR (end_snap, 'hh24'), '04', total_waits, null)) h4,
+ SUM (DECODE (TO_CHAR (end_snap, 'hh24'), '05', total_waits, null)) h5,
+ SUM (DECODE (TO_CHAR (end_snap, 'hh24'), '06', total_waits, null)) h6,
+ SUM (DECODE (TO_CHAR (end_snap, 'hh24'), '07', total_waits, null)) h7,
+ SUM (DECODE (TO_CHAR (end_snap, 'hh24'), '08', total_waits, null)) h8,
+ SUM (DECODE (TO_CHAR (end_snap, 'hh24'), '09', total_waits, null)) h9,
+ SUM (DECODE (TO_CHAR (end_snap, 'hh24'), '10', total_waits, null)) h10,
+ SUM (DECODE (TO_CHAR (end_snap, 'hh24'), '11', total_waits, null)) h11,
+ SUM (DECODE (TO_CHAR (end_snap, 'hh24'), '12', total_waits, null)) h12,
+ SUM (DECODE (TO_CHAR (end_snap, 'hh24'), '13', total_waits, null)) h13,
+ SUM (DECODE (TO_CHAR (end_snap, 'hh24'), '14', total_waits, null)) h14,
+ SUM (DECODE (TO_CHAR (end_snap, 'hh24'), '15', total_waits, null)) h15,
+ SUM (DECODE (TO_CHAR (end_snap, 'hh24'), '16', total_waits, null)) h16,
+ SUM (DECODE (TO_CHAR (end_snap, 'hh24'), '17', total_waits, null)) h17,
+ SUM (DECODE (TO_CHAR (end_snap, 'hh24'), '18', total_waits, null)) h18,
+ SUM (DECODE (TO_CHAR (end_snap, 'hh24'), '19', total_waits, null)) h19,
+ SUM (DECODE (TO_CHAR (end_snap, 'hh24'), '20', total_waits, null)) h20,
+ SUM (DECODE (TO_CHAR (end_snap, 'hh24'), '21', total_waits, null)) h21,
+ SUM (DECODE (TO_CHAR (end_snap, 'hh24'), '22', total_waits, null)) h22,
+ SUM (DECODE (TO_CHAR (end_snap, 'hh24'), '23', total_waits, null)) h23
 FROM awr
-GROUP BY TRUNC(begin_snap)
+GROUP BY TRUNC(end_snap)
 order by 1
 )
 select snap_date,

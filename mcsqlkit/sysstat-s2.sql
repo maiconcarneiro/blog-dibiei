@@ -1,13 +1,15 @@
 /*
- script: sysstat-s2.sql
- author: Maicon Carneiro (dibiei.blog)
-
- description: Dispatcher for the s2 report: runs sp-sysstat-s2.sql or awr-sysstat-s2.sql according to the repository type defined in _REPO_TYPE (see use_awr.sql). History of a SYSSTAT statistic per snapshot between two snapshot IDs: total, per second and per transaction.
- Source.: STATSPACK or AWR, depending on _REPO_TYPE
- inst_id = 0 for all instances (cluster), or the instance number.
-
- usage..: SQL> @sysstat-s2 <statistic> <begin_snap_id> <end_snap_id> <inst_id>
- example: SQL> @sysstat-s2 "physical read total bytes" 774 776 0
+ Script......: sysstat-s2.sql
+ Description.: History of a SYSSTAT statistic per snapshot between two snapshot ids: total,
+               per second and per transaction.
+               Dispatches to awr-sysstat-s2.sql or sp-sysstat-s2.sql according to _REPO_TYPE (see use_awr.sql).
+ Syntax......: @sysstat-s2 <STAT_NAME> <BEGIN_SNAP> <END_SNAP> <INST_ID>
+ Parameters..: STAT_NAME  - statistic name (double quotes if it has spaces)
+               BEGIN_SNAP - initial snapshot id
+               END_SNAP   - final snapshot id
+               INST_ID    - instance number (0 = all instances)
+ Example.....: @sysstat-s2 "physical read total bytes" 774 776 0
+ Author......: Maicon Carneiro (dibiei.blog)
 */
 
 @&_REPO_TYPE-sysstat-s2.sql "&1" &2 &3 &4

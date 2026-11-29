@@ -1,4 +1,17 @@
 /*
+ Script......: getsqlrpt.sql
+ Description.: Generates the AWR SQL report (DBMS_WORKLOAD_REPOSITORY.AWR_SQL_REPORT_HTML) for a
+               SQL_ID between two snapshots, spooled to sql_report.html.
+ Syntax......: @getsqlrpt <BEGIN_SNAP> <END_SNAP> <SQL_ID>
+ Parameters..: BEGIN_SNAP - initial AWR snapshot id
+               END_SNAP   - final AWR snapshot id
+               SQL_ID     - SQL identifier
+ Example.....: @getsqlrpt 104782 104786 c3bpu9sapxhpw
+ Notes.......: the instance number is fixed as 1
+ Author......: Maicon Carneiro (dibiei.blog)
+*/
+
+/*
 DBMS_WORKLOAD_REPOSITORY.AWR_SQL_REPORT_HTML(
    l_dbid       IN    NUMBER,
    l_inst_num   IN    NUMBER,

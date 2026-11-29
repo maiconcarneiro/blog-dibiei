@@ -127,6 +127,7 @@ venus_c3     c03db02  venus2     SUCCESS  0   0:19     warnings: RMAN-08120 x145
 - The RMAN script goes over the SSH stdin (`rman cmdfile=/dev/stdin`): the
   catalog password never shows in `ps` or in a file on the node, it is masked
   in the logs, and RMAN stops at the first error.
+- `NLS_DATE_FORMAT='DD-MON-YYYY HH24:MI:SS'` is exported before RMAN starts.
 - Safe by default: only `list` / `report` / `show` / `validate` /
   `restore ... preview|validate` run without asking. Any other command shows
   the plan and asks `y/N` (`-y` to skip, required when not on a TTY).
@@ -138,7 +139,8 @@ venus_c3     c03db02  venus2     SUCCESS  0   0:19     warnings: RMAN-08120 x145
 | `--catalog USER[/PWD]@CONNSTR` | Also connect to a recovery catalog (default: nocatalog). |
 | `-g FILE` / `-c LIST` | Servers (dcli style, default `~/dbs_group`). |
 | `-l USER` / `-i KEY` | SSH user (default `oracle`) / private key. |
-| `-p N` | Databases at the same time (default 4). |
+| `-p N` | Databases at the same time (default 4). Not RMAN channels. |
+| `--channels N` / `--channel-type TYPE` | Wrap the commands in `run { allocate channel ch1..chN device type TYPE; ... }` (default type `disk`). Not allowed with `list` or your own `run`/`allocate`. Default 0 = database's configured parallelism. |
 | `--db-filter REGEX` / `--role primary\|standby` | Select databases. |
 | `--log-dir DIR` | Base log folder (default `./rman_logs`). |
 | `--timeout SECS` | Max RMAN time per database (default 0 = no limit). |

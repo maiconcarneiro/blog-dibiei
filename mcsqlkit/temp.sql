@@ -1,5 +1,11 @@
 /*
-  Maicon Carneiro
+ Script......: temp.sql
+ Description.: TEMP usage: temporary tablespace size/free space (DBA_TEMP_FREE_SPACE), TOP SQL_IDs
+               currently using TEMP and TEMP usage per session (GV$SESSION and GV$SORT_USAGE).
+ Syntax......: @temp
+ Parameters..: none
+ Example.....: @temp
+ Author......: Maicon Carneiro (dibiei.blog)
 */
 
 

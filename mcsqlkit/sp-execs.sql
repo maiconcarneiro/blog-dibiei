@@ -1,9 +1,13 @@
 /*
- Script to generate a matrix with the SQL ID execution count per day and hour
- Syntax: SQL>@execs <SQL_ID> <Qty. Days> <Inst ID> (Where Inst ID = 0 sums all instances in the cluster)
- Example: SQL>@execs @execs c3bpu9sapxhpw 10 1 
- 
- Maicon Carneiro | Salvador-BA, 11/11/2022
+ Script......: sp-execs.sql
+ Description.: Matrix (day x hour) with the execution count of a SQL_ID from STATSPACK (STATS$SQL_SUMMARY).
+ Syntax......: @sp-execs <SQL_ID> <DAYS> <INST_ID>
+ Parameters..: SQL_ID  - SQL id
+               DAYS    - number of days
+               INST_ID - instance number (0 = all instances)
+ Example.....: @sp-execs c3bpu9sapxhpw 10 1
+ Created.....: Salvador-BA, 11/11/2022
+ Author......: Maicon Carneiro (dibiei.blog)
 */
 
 set verify off
@@ -58,6 +62,7 @@ with sp_sql_stats as (
         s.snap_id, 
         s.instance_number,
         LAG(s.snap_time, 1, null) OVER (PARTITION BY s.dbid, s.startup_time, s.instance_number ORDER BY s.snap_id) as begin_interval_time,
+        s.snap_time as end_interval_time,
         (executions - LAG(executions, 1, 0) OVER (PARTITION BY  s.dbid, s.startup_time, s.instance_number ORDER BY s.snap_id)) AS executions_delta
     from STATS$SNAPSHOT s
     join STATS$SQL_SUMMARY h on (s.snap_id = h.snap_id and s.dbid = h.dbid and s.instance_number = h.instance_number)
@@ -70,12 +75,13 @@ order by s.dbid, s.instance_number, s.snap_id
 statspack as (
   select sql_id, 
          snap_id, 
-         begin_interval_time as begin_snap,
+         end_interval_time as begin_snap,
 	     sum(executions_delta) as execs
 	from sp_sql_stats
 	where 1=1
 	and executions_delta > 0
-group by sql_id, snap_id, begin_interval_time
+	and begin_interval_time is not null
+group by sql_id, snap_id, end_interval_time
 )
 SELECT TRUNC(begin_snap) snap_date,
  SUM (DECODE (TO_CHAR (begin_snap, 'hh24'), '00', execs, null)) "h0",

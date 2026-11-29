@@ -1,8 +1,14 @@
 /*
- Script to generate a matrix with the wait count of a wait event
- Syntax: SQL>@waitavg '<event name>' <days>  <instance number>
- 
- Maicon Carneiro | Salvador-BA, 10/11/2022
+ Script......: waitavg.sql
+ Description.: Matrix (day x hour) with the average wait time (ms) of a wait event for the last N
+               days, from AWR (DBA_HIST_SYSTEM_EVENT).
+ Syntax......: @waitavg "<EVENT_NAME>" <DAYS> <INST_ID>
+ Parameters..: EVENT_NAME - wait event name
+               DAYS       - number of days to report
+               INST_ID    - instance number (0 = all instances)
+ Example.....: @waitavg "db file sequential read" 7 0
+ Notes.......: Created 10/11/2022 (Salvador-BA)
+ Author......: Maicon Carneiro (dibiei.blog)
 */
 
 set verify off
@@ -61,13 +67,12 @@ PROMP
 -- query
 with awr as (
 select
-  trunc(begin_snap) as begin_snap,
-  to_char(begin_snap, 'hh24') as hora,
+  trunc(end_snap) as end_snap,
+  to_char(end_snap, 'hh24') as hora,
   ( sum(time_waited) / sum(total_waits) )/1000 AS avg_time_ms
 from (
    select
      s.snap_id,
-     s.begin_interval_time as begin_snap,
      s.end_interval_time as end_snap,
      total_waits-lag(total_waits, 1, total_waits) over
       (partition by s.startup_time, s.instance_number, stats.event_name order by s.snap_id) total_waits,
@@ -83,17 +88,17 @@ from (
      and stats.snap_id=s.snap_id
      and stats.dbid=s.dbid
      and s.dbid=(select dbid from v$database) /* removed for CDB */
-     and s.begin_interval_time >= trunc(sysdate) - &2
+     and s.end_interval_time >= trunc(sysdate) - &2
      and (&3 = 0 or s.instance_number = &3) 
 order by snap_id
   ) 
    where snap_id > min_snap_id 
      and nvl(total_waits,1) > 0
 GROUP BY 
-     trunc(begin_snap),
-     to_char(begin_snap, 'hh24')
+     trunc(end_snap),
+     to_char(end_snap, 'hh24')
 )
-SELECT TRUNC(begin_snap) snap_date,
+SELECT TRUNC(end_snap) snap_date,
  max (DECODE (hora, '00', avg_time_ms, null)) "h0",
  max (DECODE (hora, '01', avg_time_ms, null)) "h1",
  max (DECODE (hora, '02', avg_time_ms, null)) "h2",
@@ -119,5 +124,5 @@ SELECT TRUNC(begin_snap) snap_date,
  max (DECODE (hora, '22', avg_time_ms, null)) "h22",
  max (DECODE (hora, '23', avg_time_ms, null)) "h23"
 FROM awr
-GROUP BY TRUNC(begin_snap)
+GROUP BY TRUNC(end_snap)
 order by 1;

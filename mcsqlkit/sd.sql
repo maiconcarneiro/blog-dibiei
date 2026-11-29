@@ -1,7 +1,13 @@
 /*
- Script: sd.sql 
- Example @sd <SESSION ID> <INST_ID>
- Maicon Carneiro - Jul 5, 2026
+ Script......: sd.sql
+ Description.: Detailed view (DBMS_OUTPUT) of one session from GV$SESSION: identification, status, wait state,
+               blocking / final blocking session, failover, parallel (PDML/PDDL/PQ), debugger and drain status.
+ Syntax......: @sd <SID> <INST_ID>
+ Parameters..: SID     - session id
+               INST_ID - instance number of the session
+ Example.....: @sd 1234 1
+ Created.....: Jul 5, 2026
+ Author......: Maicon Carneiro (dibiei.blog)
 */
 
 SET SERVEROUTPUT ON SIZE UNLIMITED

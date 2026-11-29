@@ -1,3 +1,13 @@
+/*
+ Script......: adv.sql
+ Description.: SGA Target, Buffer Cache (DEFAULT pool) and PGA Target advisor estimates
+               from GV$SGA_TARGET_ADVICE, GV$DB_CACHE_ADVICE and GV$PGA_TARGET_ADVICE.
+ Syntax......: @adv <INST_ID>
+ Parameters..: INST_ID    - instance number (0 = all instances)
+ Example.....: @adv 0
+ Author......: Maicon Carneiro (dibiei.blog)
+*/
+
 PROMP ******************************* SGA Advisor ******************************************************
 set linesize 400
 SET PAGES 100

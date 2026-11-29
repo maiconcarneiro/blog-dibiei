@@ -1,3 +1,14 @@
+/*
+ Script......: get_audit_id.sql
+ Description.: Prints, column by column, the first UNIFIED_AUDIT_TRAIL record of an audit session id
+               (dynamic SQL with DBMS_SQL, output via DBMS_OUTPUT).
+ Syntax......: @get_audit_id
+ Parameters..: none
+ Example.....: @get_audit_id
+ Notes.......: the AUDIT_SESSIONID is requested interactively
+ Author......: Maicon Carneiro (dibiei.blog)
+*/
+
 set lines 400
 set verify off;
 undef AUDIT_SESSIONID

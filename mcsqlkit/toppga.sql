@@ -1,3 +1,15 @@
+/*
+ Script......: toppga.sql
+ Description.: TOP 20 SQL_IDs by max PGA allocated (sum per ASH sample) between two AWR snapshots,
+               from DBA_HIST_ACTIVE_SESS_HISTORY.
+ Syntax......: @toppga <BEGIN_SNAP> <END_SNAP> <INST_ID>
+ Parameters..: BEGIN_SNAP - initial AWR snapshot id (excluded, as in the AWR report)
+               END_SNAP   - final AWR snapshot id
+               INST_ID    - instance number (0 = all instances)
+ Example.....: @toppga 1200 1210 0
+ Author......: Maicon Carneiro (dibiei.blog)
+*/
+
 set linesize 400
 col sql_id format a20
 col pga_max format 999,999,999.99 heading "PGA Usage |Max (MB)"

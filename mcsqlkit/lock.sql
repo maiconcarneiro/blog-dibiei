@@ -1,3 +1,13 @@
+/*
+ Script......: lock.sql
+ Description.: Blocking tree (holder, waiters) of sessions from GV$SESSION using CONNECT BY,
+               with user, SQL_ID, machine, program, event, wait seconds, blocker and final blocker.
+ Syntax......: @lock
+ Parameters..: none
+ Example.....: @lock
+ Author......: Maicon Carneiro (dibiei.blog)
+*/
+
 SET LINESIZE 400
 SET PAGESIZE 200
 

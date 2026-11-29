@@ -1,3 +1,12 @@
+/*
+ Script......: ot.sql
+ Description.: Open transactions from GV$TRANSACTION joined with GV$SESSION
+               (session, user, program, machine, XID, undo blocks used and start date).
+ Syntax......: @ot
+ Parameters..: none
+ Example.....: @ot
+ Author......: Maicon Carneiro (dibiei.blog)
+*/
 
 set feedback off;
 set linesize 400

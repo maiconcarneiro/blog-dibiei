@@ -1,16 +1,16 @@
 /*
- getawr2.sql v1.2
- Script to generate AWR report on client side using SQL*PLUS or SQLcl
- Can be used to generate report at Instance Level or Global level (RAC)
-
-  Syntax: @getawr2 <begin snap> <end snap> (inst_id)    <<== where inst_id=0 is RAC/GLOBAL report
- Example: @getawr2 104782 104786 0
- 
- Date       | Author             | Modification
- ----------- -------------------- ------------------------------------------------------------------------
- 08/04/2022 | Maicon Carneiro    | Script getawr.sql created
- 23/04/2022 | Maicon Carneiro    | Adapted to work un silent mode
- 06/11/2024 | Maicon Carneiro    | Support for Multitenant architecture
+ Script......: getawr2.sql
+ Description.: Non-interactive generation of an AWR HTML report on the client side (SQL*Plus or SQLcl)
+               for a snapshot range, at instance level or Global (RAC). Output: DBNAME-BEGIN-END-INSTANCE.html
+ Syntax......: @getawr2 <BEGIN_SNAP> <END_SNAP> <INST_ID>
+ Parameters..: BEGIN_SNAP - initial AWR snapshot id
+               END_SNAP   - final AWR snapshot id
+               INST_ID    - instance number (0 = Global/RAC report)
+ Example.....: @getawr2 104782 104786 0
+ History.....: 08/04/2022 - getawr.sql created
+               23/04/2022 - adapted to work in silent mode
+               06/11/2024 - support for Multitenant architecture
+ Author......: Maicon Carneiro (dibiei.blog)
 */
 
 SET VERIFY OFF

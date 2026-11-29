@@ -1,3 +1,16 @@
+/*
+ Script......: sp-topseg_helper_sysstat.sql
+ Description.: Helper (not called directly): TOP 5 segments from STATSPACK (STATS$SEG_STAT) by the column in
+               _AWR_TOPSEG_COLUMN, with % of the matching SYSSTAT statistic (_AWR_TOPSEG_STAT_NAME). Called by
+               topseglr, topsegpr, topsegpw, topsegprr, topsegpwr, topsegdpr and topsegdpw when _REPO_TYPE = sp.
+ Syntax......: @sp-topseg_helper_sysstat <BEGIN_SNAP> <END_SNAP>
+ Parameters..: BEGIN_SNAP - initial Statspack snapshot id
+               END_SNAP   - final Statspack snapshot id
+ Example.....: @sp-topseg_helper_sysstat 1200 1210
+ Requires....: _AWR_TOPSEG_DESCRIPTION, _AWR_TOPSEG_COLUMN and _AWR_TOPSEG_STAT_NAME defined by the caller
+ Author......: Maicon Carneiro (dibiei.blog)
+*/
+
 -- validate supported columns
 PROMP
 @topseg_helper_validate

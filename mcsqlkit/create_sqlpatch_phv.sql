@@ -1,11 +1,14 @@
 /*
- Script: create_sql_patch_awr.sql
- This script can create a SQL Patch for an SQL ID using hints from specified Plan Hash Value that exists in AWR repository.
- The code was adjusted and tested to work properly in versions 11.2 to 19c.
- 
- Author: Maicon Carneiro  (dibiei.blog)
+ Script......: create_sqlpatch_phv.sql
+ Description.: Creates a SQL Patch named SQLPatch_<SQL_ID> using the outline hints of a plan hash value
+               stored in AWR (DBA_HIST_SQL_PLAN.OTHER_XML), SQL text taken from DBA_HIST_SQLTEXT.
+ Syntax......: @create_sqlpatch_phv <SQL_ID> <PLAN_HASH_VALUE>
+ Parameters..: SQL_ID          - SQL identifier
+               PLAN_HASH_VALUE - plan hash value (from AWR) whose hints are used
+ Example.....: @create_sqlpatch_phv 7h35uxf5uhmm1 1388734953
+ Notes.......: tested from 11.2 to 19c
+ Author......: Maicon Carneiro (dibiei.blog)
 */
-
 
 DECLARE
   --------- change these values ----------

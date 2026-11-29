@@ -1,3 +1,13 @@
+/*
+ Script......: part.sql
+ Description.: Partition key columns (DBA_PART_KEY_COLUMNS) and partitions of a table (DBA_TAB_PARTITIONS)
+               with tablespace, high value, num rows, last analyzed and stale stats.
+ Syntax......: @part <TABLE_NAME>
+ Parameters..: TABLE_NAME - table name (case-sensitive, usually uppercase)
+ Example.....: @part SALES
+ Author......: Maicon Carneiro (dibiei.blog)
+*/
+
 set linesize 400
 SET PAGES 100
 

@@ -1,3 +1,14 @@
+/*
+ Script......: tw2.sql
+ Description.: Shows the SQL text of a SQL_ID from AWR (DBA_HIST_SQLTEXT) formatted by the
+               FORMAT_SQL database function.
+ Syntax......: @tw2 <SQL_ID>
+ Parameters..: SQL_ID - SQL identifier
+ Example.....: @tw2 g81cbrq5yamf5
+ Notes.......: Requires a FORMAT_SQL function in the database (not provided by this kit).
+ Author......: Maicon Carneiro (dibiei.blog)
+*/
+
 set feedback off
 set heading off
 set verify off

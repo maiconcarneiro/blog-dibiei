@@ -1,13 +1,13 @@
 /*
- script: awr-sysstat-x.sql
- author: Maicon Carneiro (dibiei.blog)
-
- description: Matrix (day x hour) with the total of a SYSSTAT statistic per hour. Bytes are shown in MBytes, other values are divided by 1000.
- Source.: AWR (DBA_HIST_SYSSTAT)
- inst_id = 0 for all instances (cluster), or the instance number.
-
- usage..: SQL> @awr-sysstat-x <statistic> <days> <inst_id>
- example: SQL> @awr-sysstat-x "physical read total bytes" 7 0
+ Script......: awr-sysstat-x.sql
+ Description.: Matrix (day x hour) with the total of a SYSSTAT statistic per hour from AWR DBA_HIST_SYSSTAT.
+               Bytes are shown in MBytes, other values are divided by 1000.
+ Syntax......: @awr-sysstat-x <STATISTIC> <DAYS> <INST_ID>
+ Parameters..: STATISTIC  - statistic name (V$SYSSTAT.NAME)
+               DAYS       - number of days to report (since trunc(sysdate) - DAYS)
+               INST_ID    - instance number (0 = all instances)
+ Example.....: @awr-sysstat-x "physical read total bytes" 7 0
+ Author......: Maicon Carneiro (dibiei.blog)
 */
 
 set linesize 400
@@ -63,8 +63,8 @@ PROMP INFO: Bytes are converted to MBytes. Other values are divided by 1.000
 SET FEEDBACK ON
 
 with awr as (
-select TRUNC(begin_snap) begin_snap,
-       TO_CHAR(begin_snap,'HH24') as snap_hour,
+select TRUNC(end_snap) begin_snap,
+       TO_CHAR(end_snap,'HH24') as snap_hour,
        round(sum(value_delta/number_factor),2) value_delta
   from (
   select s.dbid,
@@ -72,6 +72,7 @@ select TRUNC(begin_snap) begin_snap,
          s.snap_id, 
          m.stat_name as name,
          LAG(cast(s.end_interval_time as date), 1, null) OVER (PARTITION BY m.stat_name, s.startup_time, s.instance_number ORDER BY s.snap_id) as begin_snap,
+         cast(s.end_interval_time as date) as end_snap,
          round((value - LAG(value, 1, null) OVER (PARTITION BY m.stat_name, s.startup_time, s.instance_number ORDER BY s.snap_id)),2) AS value_delta,
          (case when m.stat_name like '%bytes%' then 1024*1024 else 1000 end) as number_factor -- convert bytes to mbytes
     from dba_hist_snapshot s
@@ -80,8 +81,9 @@ select TRUNC(begin_snap) begin_snap,
      and s.end_interval_time >= trunc(sysdate-&2)
 	 and (&3 = 0 or m.instance_number = &3)
   )
-group by TRUNC(begin_snap), 
-         TO_CHAR(begin_snap,'HH24')
+ where begin_snap is not null
+group by TRUNC(end_snap), 
+         TO_CHAR(end_snap,'HH24')
 )
 SELECT TRUNC(begin_snap) snap_date,
  SUM (DECODE (snap_hour, '00', value_delta, null)) "h0",

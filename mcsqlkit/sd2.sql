@@ -1,7 +1,13 @@
 /*
- Script: sd2.sql 
- Example @sd <SESSION ID> <INST_ID>
- Maicon Carneiro - Jul 5, 2026
+ Script......: sd2.sql
+ Description.: Session connection fingerprint (DBMS_OUTPUT) of one session: OS/DB user, authentication type
+               (GV$SESSION_CONNECT_INFO), PDB name, program/module/action/client id, machine, port, process and service.
+ Syntax......: @sd2 <SID> <INST_ID>
+ Parameters..: SID     - session id
+               INST_ID - instance number of the session
+ Example.....: @sd2 1234 1
+ Created.....: Jul 5, 2026
+ Author......: Maicon Carneiro (dibiei.blog)
 */
 
 SET SERVEROUTPUT ON SIZE UNLIMITED
@@ -34,10 +40,11 @@ BEGIN
     -- 2. Resolve version-specific columns (PDB Container Name, Debugger, and Drain Status)
     BEGIN
         EXECUTE IMMEDIATE 
-          'SELECT plsql_debugger_connected, drain_status, con_name ' ||
+          'SELECT s.plsql_debugger_connected, s.drain_status, c.name ' ||
           'FROM gv$session s, v$containers c ' ||
           'WHERE s.con_id = c.con_id(+) AND s.sid = :1 AND s.inst_id = :2 AND ROWNUM = 1'
-          INTO v_plsql_debug, v_drain_status, v_con_name;
+          INTO v_plsql_debug, v_drain_status, v_con_name
+          USING v_sid, v_inst_id;
     EXCEPTION
         WHEN OTHERS THEN 
             -- Fallback for non-multitenant or older versions
@@ -45,7 +52,8 @@ BEGIN
                 EXECUTE IMMEDIATE 
                   'SELECT plsql_debugger_connected, drain_status ' ||
                   'FROM gv$session WHERE sid = :1 AND inst_id = :2 AND ROWNUM = 1'
-                  INTO v_plsql_debug, v_drain_status;
+                  INTO v_plsql_debug, v_drain_status
+                  USING v_sid, v_inst_id;
             EXCEPTION
                 WHEN OTHERS THEN
                     v_plsql_debug  := 'N/A';

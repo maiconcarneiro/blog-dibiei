@@ -1,10 +1,11 @@
 /*
- Script to list columns of all indexes for all tables referenced by a SQL_ID
- Syntax: @sql-tab-idx <SQL_ID>
- Example:
-  @sql-tab-idx 0v2k88j1m9b7c
-
- Author: Maicon Carneiro | dibiei.blog
+ Script......: sql-tab-idx.sql
+ Description.: Lists the indexes (columns and last analyzed) of all tables referenced by the execution plan
+               of a SQL_ID in V$SQL_PLAN (cursor cache).
+ Syntax......: @sql-tab-idx <SQL_ID>
+ Parameters..: SQL_ID - SQL id
+ Example.....: @sql-tab-idx 0v2k88j1m9b7c
+ Author......: Maicon Carneiro (dibiei.blog)
 */
 
 PROMP

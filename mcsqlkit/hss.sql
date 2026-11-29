@@ -1,3 +1,13 @@
+/*
+ Script......: hss.sql
+ Description.: Summary per plan hash value of a SQL_ID over the whole AWR retention (DBA_HIST_SQLSTAT):
+               adaptive plan flag, first/last seen, executions and averages per execution.
+ Syntax......: @hss <SQL_ID>
+ Parameters..: SQL_ID - SQL identifier
+ Example.....: @hss c3bpu9sapxhpw
+ Author......: Maicon Carneiro (dibiei.blog)
+*/
+
 SET FEEDBACK OFF
 ALTER SESSION SET NLS_DATE_FORMAT='YYYY-MM-DD';
 SET VERIFY OFF
@@ -41,7 +51,7 @@ with phv_list as (
 )
 select a.plan_hash_value                                                               as plan_hash_value,
        max(p.adaptive_plan)                                                            as adaptive_plan,
-       to_char(min(b.begin_interval_time),'yy-mm-dd hh24:mi')                          as first,
+       to_char(min(b.end_interval_time),'yy-mm-dd hh24:mi')                            as first,
        to_char(max(b.end_interval_time),'yy-mm-dd hh24:mi')                            as last,
        sum(executions_delta)                                                           as Execs,
        sum(rows_processed_delta)                   / greatest(sum(executions_delta),1) as rows_processed,

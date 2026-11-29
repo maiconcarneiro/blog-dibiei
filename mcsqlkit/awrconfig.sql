@@ -1,8 +1,11 @@
 /*
- Script to show the AWR configuration for the current Database (support non-CDB & CDB/PDB)
- SQL> @awrconfig
- Maicon Carneiro | dibiei.blog
- Last updated: 25/10/2024
+ Script......: awrconfig.sql
+ Description.: AWR configuration of the current database from DBA_HIST_WR_CONTROL: snapshot interval,
+               retention and TOPNSQL (supports non-CDB and CDB/PDB).
+ Syntax......: @awrconfig
+ Parameters..: none
+ Example.....: @awrconfig
+ Author......: Maicon Carneiro (dibiei.blog)
 */
 
 set verify off;

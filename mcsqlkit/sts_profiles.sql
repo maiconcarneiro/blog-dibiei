@@ -1,3 +1,13 @@
+/*
+ Script......: sts_profiles.sql
+ Description.: Lists SQL Profiles (DBA_SQL_PROFILES) created from SQL Tuning Advisor executions
+               started in the last N days, with signature, dates, force matching and SQL text.
+ Syntax......: @sts_profiles <DAYS>
+ Parameters..: DAYS - number of days back to look for SQL Tuning Advisor executions
+ Example.....: @sts_profiles 7
+ Author......: Maicon Carneiro (dibiei.blog)
+*/
+
 set linesize 400
 set pages 100
 COL NAME FORMAT A30

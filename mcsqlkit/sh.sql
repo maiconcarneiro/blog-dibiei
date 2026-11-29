@@ -1,3 +1,13 @@
+/*
+ Script......: sh.sql
+ Description.: Active user sessions from GV$SESSION whose MACHINE matches a pattern: SID, machine, user,
+               module, SQL_ID, last execution start and current event.
+ Syntax......: @sh <MACHINE>
+ Parameters..: MACHINE - text searched in MACHINE (LIKE %text%)
+ Example.....: @sh appserver01
+ Author......: Maicon Carneiro (dibiei.blog)
+*/
+
 set verify off
 set pagesize 1000
 set linesize 300

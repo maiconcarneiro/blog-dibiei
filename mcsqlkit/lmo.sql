@@ -1,15 +1,14 @@
 /*
- script: lmo.sql
- author: Maicon Carneiro (dibiei.blog)
-
- description: List Modified Objects. Lists all objects referenced by the execution plans of a SQL ID
-              (cursor cache and AWR) with the object type, creation time and last DDL time.
-              Useful to check if a table or index was changed (DDL, stats gathering, etc) around the time of a plan change.
- Source.: GV$SQL_PLAN + DBA_HIST_SQL_PLAN + DBA_OBJECTS
- Note...: Views are not listed, only the objects that appear in the plan. Run login.sql first (_SUBQUERY_DBID).
-
- usage..: SQL> @lmo <sql_id>
- example: SQL> @lmo c3bpu9sapxhpw
+ Script......: lmo.sql
+ Description.: List Modified Objects. Lists all objects referenced by the execution plans of a SQL ID
+               (cursor cache and AWR) with the object type, creation time and last DDL time.
+               Useful to check if a table or index was changed (DDL, stats gathering, etc) around the time of a plan change.
+ Syntax......: @lmo <SQL_ID>
+ Parameters..: SQL_ID - SQL identifier
+ Example.....: @lmo c3bpu9sapxhpw
+ Source......: GV$SQL_PLAN + DBA_HIST_SQL_PLAN + DBA_OBJECTS
+ Note........: Views are not listed, only the objects that appear in the plan. Run login.sql first (_SUBQUERY_DBID).
+ Author......: Maicon Carneiro (dibiei.blog)
 */
 
 set verify off

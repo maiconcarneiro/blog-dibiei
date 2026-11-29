@@ -1,3 +1,12 @@
+/*
+ Script......: ci.sql
+ Description.: Count of active user sessions per instance from GV$SESSION.
+ Syntax......: @ci
+ Parameters..: none
+ Example.....: @ci
+ Author......: Maicon Carneiro (dibiei.blog)
+*/
+
 set lin 1000
 col inst_id format 99
 col host_name format a30

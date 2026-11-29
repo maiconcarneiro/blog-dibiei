@@ -1,3 +1,13 @@
+/*
+ Script......: ss.sql
+ Description.: Active user sessions running a given SQL_ID (GV$SESSION joined to GV$SQL), with plan hash value,
+               child number, logon time, SQL execution start and current event.
+ Syntax......: @ss <SQL_ID>
+ Parameters..: SQL_ID - SQL id
+ Example.....: @ss a6gfw65g1ggum
+ Author......: Maicon Carneiro (dibiei.blog)
+*/
+
 set pagesize 1000
 set linesize 300
 col n format 99

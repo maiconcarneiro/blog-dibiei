@@ -1,13 +1,14 @@
 /*
- script: sp-sysstat-s2.sql
- author: Maicon Carneiro (dibiei.blog)
-
- description: History of a SYSSTAT statistic per snapshot between two snapshot IDs: total, per second and per transaction.
- Source.: STATSPACK (STATS$SYSSTAT)
- inst_id = 0 for all instances (cluster), or the instance number.
-
- usage..: SQL> @sp-sysstat-s2 <statistic> <begin_snap_id> <end_snap_id> <inst_id>
- example: SQL> @sp-sysstat-s2 "physical read total bytes" 774 776 0
+ Script......: sp-sysstat-s2.sql
+ Description.: History per snapshot of a SYSSTAT statistic from STATSPACK (STATS$SYSSTAT) between two snapshots:
+               total, per second and per transaction.
+ Syntax......: @sp-sysstat-s2 <STATISTIC> <BEGIN_SNAP> <END_SNAP> <INST_ID>
+ Parameters..: STATISTIC  - statistic name (use quotes when it has spaces)
+               BEGIN_SNAP - initial Statspack snapshot id
+               END_SNAP   - final Statspack snapshot id
+               INST_ID    - instance number (0 = all instances)
+ Example.....: @sp-sysstat-s2 "physical read total bytes" 774 776 0
+ Author......: Maicon Carneiro (dibiei.blog)
 */
 
 set linesize 400

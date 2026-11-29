@@ -1,3 +1,13 @@
+/*
+ Script......: ch.sql
+ Description.: Child cursors of a SQL ID in GV$SQL: instance, plan hash value, last load time, SQL Profile,
+               SQL Plan Baseline, SQL Patch and bind sensitive/aware flags, with a ready to use chp call per child.
+ Syntax......: @ch <SQL_ID>
+ Parameters..: SQL_ID     - SQL identifier (also saved in _LAST_SQL_ID for chp.sql)
+ Example.....: @ch 7h35uxf5uhmm1
+ Author......: Maicon Carneiro (dibiei.blog)
+*/
+
 PROMP
 
 set feedback off;

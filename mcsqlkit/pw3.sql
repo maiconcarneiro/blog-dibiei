@@ -1,3 +1,14 @@
+/*
+ Script......: pw3.sql
+ Description.: Displays the execution plan of a SQL_ID / plan hash value stored in AWR using DBMS_XPLAN.DISPLAY_AWR
+               (ALL ALLSTATS +OUTLINE +PEEKED_BINDS +REMOTE ...).
+ Syntax......: @pw3 <SQL_ID> <PLAN_HASH_VALUE>
+ Parameters..: SQL_ID          - SQL id
+               PLAN_HASH_VALUE - plan hash value to display
+ Example.....: @pw3 a6gfw65g1ggum 837656283
+ Author......: Maicon Carneiro (dibiei.blog)
+*/
+
 undef SQLID
 set pages 4000
 select * from table

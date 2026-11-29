@@ -1,3 +1,13 @@
+/*
+ Script......: bind.sql
+ Description.: Captured bind variables of a SQL ID from GV$SQL_BIND_CAPTURE: child, bind name, datatype,
+               value and last captured time.
+ Syntax......: @bind <SQL_ID>
+ Parameters..: SQL_ID     - SQL identifier
+ Example.....: @bind 7h35uxf5uhmm1
+ Author......: Maicon Carneiro (dibiei.blog)
+*/
+
 set linesize 400
 set pages 100
 col inst_id format 99

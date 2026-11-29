@@ -1,3 +1,13 @@
+/*
+ Script......: profiles.sql
+ Description.: SQL Profiles (DBA_SQL_PROFILES) created or modified in the last N days
+               with signature, dates, force matching, task execution name and SQL text.
+ Syntax......: @profiles <DAYS>
+ Parameters..: DAYS - number of days back from today
+ Example.....: @profiles 30
+ Author......: Maicon Carneiro (dibiei.blog)
+*/
+
 def LAST_DAYS="&1"
 set verify off
 set linesize 400

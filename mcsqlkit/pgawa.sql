@@ -1,3 +1,15 @@
+/*
+ Script......: pgawa.sql
+ Description.: Day x hour matrix of PGA workarea executions (optimal, one-pass, multi-pass or total)
+               from DBA_HIST_SQL_WORKAREA_HSTGRM. Defines the variables and calls pgawa_helper.sql.
+ Syntax......: @pgawa <DAYS> <INST_ID> <TYPE>
+ Parameters..: DAYS    - number of days back from today
+               INST_ID - instance number (0 = all instances)
+               TYPE    - 0 = optimal (in thousands), 1 = one-pass, 2 = multi-pass, other = total (in thousands)
+ Example.....: @pgawa 7 0 2
+ Author......: Maicon Carneiro (dibiei.blog)
+*/
+
 DEF _COLUMN_ALIAS='VALUE'
 DEF _COL_NUM_FORMAT='999,999'
 

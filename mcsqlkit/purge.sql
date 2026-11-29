@@ -1,10 +1,11 @@
 /*
- script: purge.sql
- This script find all cursors of a specified SQL_ID and force the purge from the Shared Pool in all intances.
-
- Syntax: @purge <SQL_ID>
-
- Author: Maicon Carneiro (dibiei.blog)
+ Script......: purge.sql
+ Description.: Finds all cursors of a SQL_ID in GV$SQLAREA and purges them from the Shared Pool
+               (DBMS_SHARED_POOL.PURGE) on every RAC instance, using a scheduler job for remote instances.
+ Syntax......: @purge <SQL_ID>
+ Parameters..: SQL_ID - SQL id whose cursors will be purged
+ Example.....: @purge 0v2k88j1m9b7c
+ Author......: Maicon Carneiro (dibiei.blog)
 */
 
 set feedback off;

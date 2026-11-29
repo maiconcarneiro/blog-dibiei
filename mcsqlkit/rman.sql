@@ -1,3 +1,13 @@
+/*
+ Script......: rman.sql
+ Description.: RMAN backup job history from V$RMAN_BACKUP_JOB_DETAILS: input type, status, start/end time,
+               duration (hours/minutes), input/output GBytes and compression ratio.
+ Syntax......: @rman <INPUT_TYPE> <DAYS>
+ Parameters..: INPUT_TYPE - filter on INPUT_TYPE (LIKE, e.g. DB, ARCHIVELOG, DB INCR, DB FULL)
+               DAYS       - number of days to look back
+ Example.....: @rman ARCHIVELOG 7
+ Author......: Maicon Carneiro (dibiei.blog)
+*/
 
 set verify off
 set pagesize 50

@@ -1,3 +1,13 @@
+/*
+ Script......: maxiops.sql
+ Description.: Top 30 AWR snapshots by physical IOPS and top 30 by throughput (MBPS)
+               from DBA_HIST_SYSMETRIC_SUMMARY (sum of max values of all instances per snapshot).
+ Syntax......: @maxiops <DAYS>
+ Parameters..: DAYS - number of days back from today
+ Example.....: @maxiops 30
+ Author......: Maicon Carneiro (dibiei.blog)
+*/
+
 set verify off
 set linesize 400
 col server format a30

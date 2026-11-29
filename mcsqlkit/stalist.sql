@@ -1,7 +1,13 @@
 /*
- Query to list all jobs created by sta.sql script.
- Maicon Carneiro - dibiei.blog
- Updated: 19/10/2024
+ Script......: stalist.sql
+ Description.: Lists the SQL Tuning Advisor scheduler jobs created by sta.sql: running jobs
+               (DBA_SCHEDULER_JOBS) and jobs completed in the last 2 days (DBA_SCHEDULER_JOB_LOG),
+               with SQL_ID, task name, state/status and dates.
+ Syntax......: @stalist
+ Parameters..: none
+ Example.....: @stalist
+ Notes.......: Updated 19/10/2024
+ Author......: Maicon Carneiro (dibiei.blog)
 */
 
 set feedback off

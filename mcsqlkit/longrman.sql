@@ -1,10 +1,13 @@
--- Script longrman.sql
--- This script shows the longops sessions from RMAN, and the estimated time remaining for each operation.
--- Usage: @llongrman
---
--- Maicon Carneiro (dibiei.blog)
---
---
+/*
+ Script......: longrman.sql
+ Description.: RMAN long operations from GV$SESSION_LONGOPS with the estimated time remaining,
+               percent done, GB done/total and throughput (GB per minute).
+ Syntax......: @longrman
+ Parameters..: none
+ Example.....: @longrman
+ Author......: Maicon Carneiro (dibiei.blog)
+*/
+
 set linesize 300
 set pagesize 500
 col sid format 99999

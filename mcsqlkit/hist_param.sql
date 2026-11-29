@@ -1,3 +1,13 @@
+/*
+ Script......: hist_param.sql
+ Description.: History of value changes of an initialization parameter from AWR (DBA_HIST_PARAMETER),
+               showing snapshot time, instance, snap id, old value and new value.
+ Syntax......: @hist_param <PARAMETER_NAME>
+ Parameters..: PARAMETER_NAME - parameter name in lower case (exact match)
+ Example.....: @hist_param optimizer_adaptive_plans
+ Author......: Maicon Carneiro (dibiei.blog)
+*/
+
 define V_NBR_DAYS=180
 undef V_PARAM_NAME
 --
@@ -10,7 +20,7 @@ COLUMN old_value FORMAT A40
 COLUMN new_value FORMAT A40
 COLUMN diff FORMAT A20
 --
-select to_char(s.begin_interval_time, 'DD-MON-YYYY HH24:MI:SS') snap_time
+select to_char(s.end_interval_time, 'DD-MON-YYYY HH24:MI:SS') snap_time
 ,p.instance_number
 ,p.snap_id
 ,p.name

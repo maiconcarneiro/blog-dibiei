@@ -1,13 +1,13 @@
 /*
- script: sp-sysstat-d.sql
- author: Maicon Carneiro (dibiei.blog)
-
- description: History of a SYSSTAT statistic per day: total, per second and per transaction.
- Source.: STATSPACK (STATS$SYSSTAT)
- inst_id = 0 for all instances (cluster), or the instance number.
-
- usage..: SQL> @sp-sysstat-d <statistic> <days> <inst_id>
- example: SQL> @sp-sysstat-d "user commits" 7 0
+ Script......: sp-sysstat-d.sql
+ Description.: History per day of a SYSSTAT statistic from STATSPACK (STATS$SYSSTAT): total, per second
+               and per transaction (user commits + user rollbacks).
+ Syntax......: @sp-sysstat-d <STATISTIC> <DAYS> <INST_ID>
+ Parameters..: STATISTIC - statistic name (use quotes when it has spaces)
+               DAYS      - number of days
+               INST_ID   - instance number (0 = all instances)
+ Example.....: @sp-sysstat-d "user commits" 7 0
+ Author......: Maicon Carneiro (dibiei.blog)
 */
 
 set linesize 400
@@ -77,7 +77,7 @@ statspack as (
      and s.snap_time >= trunc(sysdate)-&2
 	 and (&3 = 0 or m.instance_number = &3)
 )
-select  trunc(begin_interval_time) as snap_time
+select  trunc(end_interval_time) as snap_time
        ,name
        ,sum(value_delta) as value_delta
        ,round(sum(value_delta) / greatest(sum(elapsed_secs),1) ,2) as value_per_sec
@@ -86,5 +86,5 @@ select  trunc(begin_interval_time) as snap_time
   from statspack s
   join transactions t on (s.snap_id = t.snap_id and s.dbid = t.dbid and s.instance_number = t.instance_number)
  where begin_interval_time is not null
-group by trunc(begin_interval_time), name
+group by trunc(end_interval_time), name
 order by snap_time;

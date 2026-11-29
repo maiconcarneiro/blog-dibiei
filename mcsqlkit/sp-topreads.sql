@@ -1,12 +1,15 @@
 /*
- script: sp-topreads.sql
- Purpose: TOP 20 SQL ordered by Reads (STATSPACK)
- Syntax: @sp-topreads <begin snap> <end snap> <inst id>
- Example: @sp-topreads 141817 141821 1 (inst id = 0 for cluster level)
-
- Author: Maicon Carneiro - 26/05/2025
+ Script......: sp-topreads.sql
+ Description.: TOP 20 SQL statements by disk reads between two STATSPACK snapshots (STATS$SQL_SUMMARY),
+               with executions, reads per execution, % of total physical reads, elapsed, % CPU and % IO.
+ Syntax......: @sp-topreads <BEGIN_SNAP> <END_SNAP> <INST_ID>
+ Parameters..: BEGIN_SNAP - initial Statspack snapshot id
+               END_SNAP   - final Statspack snapshot id
+               INST_ID    - instance number (0 = all instances)
+ Example.....: @sp-topreads 141817 141821 1
+ Created.....: 26/05/2025
+ Author......: Maicon Carneiro (dibiei.blog)
 */
-
 
 set feedback off
 set pages 50

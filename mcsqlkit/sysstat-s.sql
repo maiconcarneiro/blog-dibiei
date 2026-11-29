@@ -1,13 +1,14 @@
 /*
- script: sysstat-s.sql
- author: Maicon Carneiro (dibiei.blog)
-
- description: Dispatcher for the s report: runs sp-sysstat-s.sql or awr-sysstat-s.sql according to the repository type defined in _REPO_TYPE (see use_awr.sql). History of a SYSSTAT statistic per snapshot over the last N hours: total, per second and per transaction. Bytes are shown in MBytes.
- Source.: STATSPACK or AWR, depending on _REPO_TYPE
- inst_id = 0 for all instances (cluster), or the instance number.
-
- usage..: SQL> @sysstat-s <statistic> <hours> <inst_id>
- example: SQL> @sysstat-s "physical read total bytes" 6 1
+ Script......: sysstat-s.sql
+ Description.: History of a SYSSTAT statistic per snapshot over the last N hours: total, per second
+               and per transaction (bytes shown in MBytes).
+               Dispatches to awr-sysstat-s.sql or sp-sysstat-s.sql according to _REPO_TYPE (see use_awr.sql).
+ Syntax......: @sysstat-s <STAT_NAME> <HOURS> <INST_ID>
+ Parameters..: STAT_NAME - statistic name (double quotes if it has spaces)
+               HOURS     - number of hours to report
+               INST_ID   - instance number (0 = all instances)
+ Example.....: @sysstat-s "physical read total bytes" 6 1
+ Author......: Maicon Carneiro (dibiei.blog)
 */
 
 @&_REPO_TYPE-sysstat-s.sql "&1" &2 &3

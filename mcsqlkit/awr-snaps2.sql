@@ -1,3 +1,13 @@
+/*
+ Script......: awr-snaps2.sql
+ Description.: List of AWR snapshots of the current database from DBA_HIST_SNAPSHOT with the begin
+               and end interval time of each snapshot.
+ Syntax......: @awr-snaps2 <DAYS>
+ Parameters..: DAYS       - number of days to report (since sysdate - DAYS)
+ Example.....: @awr-snaps2 2
+ Author......: Maicon Carneiro (dibiei.blog)
+*/
+
 set linesize 400
 col dbid format 99999999999999
 col snap_id format 9999999

@@ -1,13 +1,14 @@
 /*
- script: awr-sysstat-s2.sql
- author: Maicon Carneiro (dibiei.blog)
-
- description: History of a SYSSTAT statistic per snapshot between two snapshot IDs: total, per second and per transaction. Bytes are shown in MBytes.
- Source.: AWR (DBA_HIST_SYSSTAT)
- inst_id = 0 for all instances (cluster), or the instance number.
-
- usage..: SQL> @awr-sysstat-s2 <statistic> <begin_snap_id> <end_snap_id> <inst_id>
- example: SQL> @awr-sysstat-s2 "physical read total bytes" 774 776 0
+ Script......: awr-sysstat-s2.sql
+ Description.: History per snapshot of a SYSSTAT statistic between two AWR snapshots from DBA_HIST_SYSSTAT:
+               total, per second and per transaction. Bytes are shown in MBytes.
+ Syntax......: @awr-sysstat-s2 <STATISTIC> <BEGIN_SNAP> <END_SNAP> <INST_ID>
+ Parameters..: STATISTIC  - statistic name (V$SYSSTAT.NAME)
+               BEGIN_SNAP - initial AWR snapshot id
+               END_SNAP   - final AWR snapshot id
+               INST_ID    - instance number (0 = all instances)
+ Example.....: @awr-sysstat-s2 "physical read total bytes" 774 776 0
+ Author......: Maicon Carneiro (dibiei.blog)
 */
 
 set linesize 400

@@ -1,8 +1,14 @@
 /*
- script: awr-topelap.sql
- author: Maicon Carneiro (dibiei.blog)
+ Script......: awr-topelap.sql
+ Description.: TOP 20 SQL statements by elapsed time between two AWR snapshots, with executions, % of total
+               DB time, avg elapsed/CPU time, buffer gets and disk reads per execution.
+ Syntax......: @awr-topelap <BEGIN_SNAP> <END_SNAP> <INST_ID>
+ Parameters..: BEGIN_SNAP - initial AWR snapshot id
+               END_SNAP   - final AWR snapshot id
+               INST_ID    - instance number (0 = all instances)
+ Example.....: @awr-topelap 1200 1210 0
+ Author......: Maicon Carneiro (dibiei.blog)
 */
-
 
 -- get instance names
 column NODE new_value VNODE 

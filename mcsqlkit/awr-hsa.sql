@@ -1,6 +1,13 @@
 /*
- script: awr-hsa.sql
- author: Maicon Carneiro (dibiei.blog)
+ Script......: awr-hsa.sql
+ Description.: History per snapshot and plan hash value of a SQL ID from AWR DBA_HIST_SQLSTAT: executions and
+               avg buffer gets, disk reads, rows, CPU and elapsed time (ms) per execution (only snapshots with executions).
+ Syntax......: @awr-hsa <SQL_ID> <DAYS> <INST_ID>
+ Parameters..: SQL_ID     - SQL identifier
+               DAYS       - number of days to report (since sysdate - DAYS)
+               INST_ID    - instance number (0 = all instances)
+ Example.....: @awr-hsa 29qp10usqkqh0 7 0
+ Author......: Maicon Carneiro (dibiei.blog)
 */
 
 -- get instance names
@@ -45,7 +52,7 @@ set feedback on
 select sql_id,
        plan_hash_value,
        a.snap_id,
-       min(b.begin_interval_time)                                       as hist_date,
+       min(b.end_interval_time)                                         as hist_date,
        to_char(min(b.begin_interval_time),'hh24:mi:ss')                 as First,
        to_char(max(b.end_interval_time),'hh24:mi:ss')                   as Last,
        sum(executions_delta)                                            as Execs,
@@ -59,7 +66,7 @@ join dba_hist_snapshot b on (a.dbid = b.dbid and a.snap_id = b.snap_id and a.ins
 where 1=1
 and sql_id in ('&1')
 and executions_delta > 0
-and b.begin_interval_time >= sysdate - &2
+and b.end_interval_time >= sysdate - &2
 and (&3 = 0 or b.instance_number = &3)
 group by sql_id, plan_hash_value, a.snap_id
 order by snap_id, plan_hash_value;

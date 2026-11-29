@@ -1,10 +1,15 @@
 /*
- Script to generate a matrix with the SQL ID execution count by day and hour
- Syntax: SQL>@execs <SQL_ID> <Qty. Days> <Inst ID> <measure> (Where Inst ID = 0 sums all instances of the cluster)
- "measure" can be ms for Milliseconds or sec for seconds
- Example: SQL>@execs c3bpu9sapxhpw 10 1 ms
- 
- Maicon Carneiro | Salvador-BA, 11/11/2022
+ Script......: elap.sql
+ Description.: Matrix (day x hour) with the average elapsed time per execution of a SQL_ID,
+               from AWR (DBA_HIST_SQLSTAT), in the time unit given by UNIT.
+ Syntax......: @elap <SQL_ID> <DAYS> <INST_ID> <UNIT>
+ Parameters..: SQL_ID  - SQL identifier
+               DAYS    - number of days to look back (from trunc(sysdate))
+               INST_ID - instance number (0 = all instances)
+               UNIT    - ms, sec or min (any other value = microseconds)
+ Example.....: @elap c3bpu9sapxhpw 10 1 ms
+ Created.....: 11/11/2022 (Salvador-BA)
+ Author......: Maicon Carneiro (dibiei.blog)
 */
 
 set feedback off
@@ -68,8 +73,8 @@ with awr as (
  from (
    select a.sql_id,
           a.snap_id,         
-          trunc(b.begin_interval_time)           as begin_snap,
-          to_char(b.begin_interval_time, 'hh24') as hora,
+          trunc(b.end_interval_time)             as begin_snap,
+          to_char(b.end_interval_time, 'hh24')   as hora,
  	      sum(executions_delta)                  as executions,
 		  sum(case when  &vMedida = 'ms'  then elapsed_time_delta/1000 
 		           when  &vMedida = 'sec' then elapsed_time_delta/1000000 
@@ -83,11 +88,11 @@ with awr as (
  	  and sql_id in ('&1')
  	  and executions_delta > 0
  	  and (&3 = 0 or b.instance_number = &3)
- 	  and b.begin_interval_time >= trunc(sysdate) - &2
+ 	  and b.end_interval_time >= trunc(sysdate) - &2
  group by a.sql_id,
           a.snap_id,         
-          trunc(b.begin_interval_time),
-          TO_CHAR (b.begin_interval_time, 'hh24')
+          trunc(b.end_interval_time),
+          TO_CHAR (b.end_interval_time, 'hh24')
  )
  group by sql_id,
           snap_id,

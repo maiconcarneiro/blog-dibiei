@@ -1,9 +1,13 @@
 /*
- Script to generate a matrix with the instance DB Time per day and hour
- Syntax: SQL>@sp-dbtime <Qty. Days> <Inst ID> (Where Inst ID = 0 sums all instances in the cluster)
- Example: SQL>@sp-dbtime 30 1 
- 
- Maicon Carneiro | Salvador-BA, 22/05/2025
+ Script......: sp-cputime.sql
+ Description.: Matrix (day x hour) with the instance DB CPU time in minutes from STATSPACK
+               (STATS$SYS_TIME_MODEL). Negative values appear after instance restarts.
+ Syntax......: @sp-cputime <DAYS> <INST_ID>
+ Parameters..: DAYS    - number of days
+               INST_ID - instance number (0 = all instances)
+ Example.....: @sp-cputime 30 1
+ Created.....: Salvador-BA, 22/05/2025
+ Author......: Maicon Carneiro (dibiei.blog)
 */
 
 set verify off

@@ -1,3 +1,12 @@
+/*
+ Script......: sp-topseg.sql
+ Description.: Menu listing the Top Segments scripts available for STATSPACK (topseglr, topsegpr, topsegpw,
+               topsegbch, topseglock, topsegitl, topsegbusy). Called by topseg.sql when _REPO_TYPE = sp.
+ Syntax......: @sp-topseg
+ Parameters..: none
+ Example.....: @sp-topseg
+ Author......: Maicon Carneiro (dibiei.blog)
+*/
 
 PROMP ********************************************************************************
 PROMP Top Segments in STATSPACK

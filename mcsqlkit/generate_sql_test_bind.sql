@@ -1,3 +1,16 @@
+/*
+ Script......: generate_sql_test_bind.sql
+ Description.: Generates a test script for a SQL_ID (spooled to SQL_ID_CONNAME_test_bind.sql) with
+               CURRENT_SCHEMA, bind variable declarations and captured values (V$SQL_BIND_CAPTURE)
+               and the formatted SQL text (V$SQLAREA), executed with AUTOTRACE TRACEONLY.
+ Syntax......: @generate_sql_test_bind <SQL_ID>
+ Parameters..: SQL_ID - SQL identifier (must be in the cursor cache)
+ Example.....: @generate_sql_test_bind c3bpu9sapxhpw
+ Notes.......: SQL*Plus prompts for the SQL_ID when it is not passed as parameter
+               the container name (VCNAME) is set by _query_dbid.sql
+ Author......: Maicon Carneiro (dibiei.blog)
+*/
+
 SET SERVEROUTPUT ON SIZE UNLIMITED FORMAT WRAPPED
 SET VERIFY OFF
 SET FEEDBACK OFF
@@ -6,7 +19,8 @@ SET PAGESIZE 0
 SET LINESIZE 32767
 SET TRIMSPOOL ON
 
-ACCEPT v_sql_id PROMPT 'Enter SQL_ID: '
+@_query_dbid
+define v_sql_id = '&1'
 
 SPOOL &v_sql_id._&VCNAME._test_bind.sql
 

@@ -1,3 +1,14 @@
+/*
+ Script......: he_cell_read.sql
+ Description.: Exadata single block read history per day from AWR (DBA_HIST_SYSTEM_EVENT): waits and
+               average latency (ms) of cell single block physical read split by Hard Disk, Flash Cache,
+               RDMA and PMEM.
+ Syntax......: @he_cell_read <DAYS>
+ Parameters..: DAYS - number of days to look back (from trunc(sysdate))
+ Example.....: @he_cell_read 7
+ Author......: Maicon Carneiro (dibiei.blog)
+*/
+
 set verify off
 set feedback off
 alter session set nls_date_format='yyyy-mm-dd';
@@ -28,7 +39,7 @@ select begin_snap,
   sum(case when event_name = 'cell single block physical read: pmem cache'  then avg_time_ms else 0 end) as avg_pmem
 from (
 select
-  trunc(begin_snap) as begin_snap,
+  trunc(end_snap) as begin_snap,
   event_name,
   wait_class,
   SUM(total_waits) AS total_waits,
@@ -55,11 +66,11 @@ from (
   and stats.snap_id=s.snap_id
   and stats.dbid=s.dbid
   --and s.dbid=(select dbid from v$database)
-  and s.begin_interval_time >= trunc(sysdate) - &1
+  and s.end_interval_time >= trunc(sysdate) - &1
 order by snap_id
 ) where snap_id > min_snap_id 
         and nvl(total_waits,1) > 0
-GROUP BY trunc(begin_snap),
+GROUP BY trunc(end_snap),
          event_name,
          wait_class
 )

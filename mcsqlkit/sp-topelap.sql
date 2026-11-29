@@ -1,3 +1,15 @@
+/*
+ Script......: sp-topelap.sql
+ Description.: TOP 20 SQL statements by elapsed time between two STATSPACK snapshots (STATS$SQL_SUMMARY),
+               with executions, % of DB time, avg elapsed/CPU, buffer gets and disk reads per execution.
+ Syntax......: @sp-topelap <BEGIN_SNAP> <END_SNAP> <INST_ID>
+ Parameters..: BEGIN_SNAP - initial Statspack snapshot id
+               END_SNAP   - final Statspack snapshot id
+               INST_ID    - instance number (0 = all instances)
+ Example.....: @sp-topelap 1200 1210 0
+ Author......: Maicon Carneiro (dibiei.blog)
+*/
+
 set feedback off
 set pages 50
 set head on

@@ -1,3 +1,15 @@
+/*
+ Script......: hseg_helper1.sql
+ Description.: Alternative helper for the hseg* scripts: matrix (day x hour) of an AWR segment statistic
+               (DBA_HIST_SEG_STAT) for an object, summing all segments, numeric format.
+               Requires _AWR_TOPSEG_DESCRIPTION and _AWR_TOPSEG_COLUMN defined by the caller.
+ Syntax......: @hseg_helper1 <OWNER> <OBJECT_NAME> <DAYS>
+ Parameters..: OWNER       - segment owner (case sensitive)
+               OBJECT_NAME - object name (case sensitive)
+               DAYS        - number of days to look back (from sysdate)
+ Example.....: @hseg_helper1 SOE CUSTOMERS 30
+ Author......: Maicon Carneiro (dibiei.blog)
+*/
 
 -- get the instance name
 @_query_dbid
@@ -44,7 +56,7 @@ set feedback ON
 
 with awr as (
 select s.snap_id, 
-       s.begin_interval_time as begin_snap,
+       s.end_interval_time as begin_snap,
        o.obj#,
        o.dataobj#,
        o.tablespace_name,
@@ -63,7 +75,7 @@ where 1=1
   and o.object_name = '&2'
   and h.dbid = (&_DBID)
 group by s.snap_id, 
-         s.begin_interval_time,
+         s.end_interval_time,
          o.tablespace_name,
          o.owner,
          o.object_name, 
@@ -100,3 +112,4 @@ SELECT TRUNC(begin_snap) snap_date,
 FROM awr
 GROUP BY TRUNC(begin_snap)
 order by 1
+;

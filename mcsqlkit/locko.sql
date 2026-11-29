@@ -1,3 +1,13 @@
+/*
+ Script......: locko.sql
+ Description.: Lock holders and waiters from GV$LOCK with the locked object (GV$LOCKED_OBJECT and DBA_OBJECTS),
+               blocker session, status, SQL_ID, machine and event.
+ Syntax......: @locko
+ Parameters..: none
+ Example.....: @locko
+ Author......: Maicon Carneiro (dibiei.blog)
+*/
+
 set linesize 400
 SET PAGES 50
 COL sess FORMAT A20

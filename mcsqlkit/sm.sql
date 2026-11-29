@@ -1,3 +1,13 @@
+/*
+ Script......: sm.sql
+ Description.: User sessions (any status) from GV$SESSION whose MODULE matches a pattern: SID, status, machine,
+               user, module, action, SQL_ID, last execution start and current event.
+ Syntax......: @sm <MODULE>
+ Parameters..: MODULE - text searched in MODULE (LIKE %text%)
+ Example.....: @sm JDBC
+ Author......: Maicon Carneiro (dibiei.blog)
+*/
+
 set verify off
 set pagesize 1000
 set linesize 300

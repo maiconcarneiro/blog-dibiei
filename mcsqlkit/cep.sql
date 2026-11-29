@@ -1,3 +1,14 @@
+/*
+ Script......: cep.sql
+ Description.: Count of active user sessions of a SQL ID running a specific plan hash value, grouped by
+               wait event (GV$SESSION joined with GV$SQL).
+ Syntax......: @cep <SQL_ID> <PLAN_HASH_VALUE>
+ Parameters..: SQL_ID          - SQL identifier
+               PLAN_HASH_VALUE - plan hash value
+ Example.....: @cep 7h35uxf5uhmm1 1388734953
+ Author......: Maicon Carneiro (dibiei.blog)
+*/
+
 set verify off
 set lin 1000
 col event format a40 trunc

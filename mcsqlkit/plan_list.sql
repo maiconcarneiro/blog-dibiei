@@ -1,8 +1,11 @@
 /*
- Helper script for list SPM baseline for an SQL_ID using the exact matching signature
- Example: @plan_list <SQL_ID>
- 
- Maicon Carneiro | dibiei.blog
+ Script......: plan_list.sql
+ Description.: Lists SQL Plan Baselines, SQL Profiles and plans in memory for a SQL_ID using its exact matching
+               signature (from GV$SQL). Calls plan_list2.sql.
+ Syntax......: @plan_list <SQL_ID>
+ Parameters..: SQL_ID - SQL identifier (must be in the cursor cache)
+ Example.....: @plan_list c3bpu9sapxhpw
+ Author......: Maicon Carneiro (dibiei.blog)
 */
 
 PROMP SQL_ID....: &1

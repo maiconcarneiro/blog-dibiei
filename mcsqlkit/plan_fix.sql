@@ -1,22 +1,16 @@
 /*
-  script: plan_add.sql
-  This script create a SQL Plan Baseline for a specific SQL_ID and PHV (Plan Hash Value)
-
-  1) The script will try to create baseline using the Cursor Cache when possible. 
-  2) If SQL_ID is not present in the Cursor Cache, the script will use AWR automatically. 
-    a) if the Oracle version is 12.2 or higher, the script will perform a direct load using LOAD_PLANS_FROM_AWR
-    b) if the Oracle version is 12.1 or lower, the script will perform a indirect load using LOAD_PLANS_FROM_SQLSET
-
-  Syntax:
-  @plan_add <SQL_ID> <PHV>
-
-
-  Maicon Carneiro | dibiei.blog
-
-   Date       Author             | History
- ----------- -------------------- ------------------------------------------------------------------------
- 31/12/2023 | Maicon Carneiro    | First version created to support direct load from Cursor Cache and AWR (12.2+)
- 13/11/2024 | Maicon Carneiro    | Added support to load from AWR for versions 11.2 and 12.1 using indirect path
+ Script......: plan_fix.sql
+ Description.: Creates a SQL Plan Baseline for a specific SQL_ID and Plan Hash Value.
+               1) Loads from the Cursor Cache when possible.
+               2) Otherwise loads from AWR: 12.2+ direct load (LOAD_PLANS_FROM_AWR),
+                  11.2/12.1 indirect load via a helper SQL Tuning Set (LOAD_PLANS_FROM_SQLSET).
+ Syntax......: @plan_fix <SQL_ID> <PLAN_HASH_VALUE>
+ Parameters..: SQL_ID          - SQL identifier
+               PLAN_HASH_VALUE - plan hash value to be fixed
+ Example.....: @plan_fix c3bpu9sapxhpw 1234567890
+ History.....: 31/12/2023 - First version, direct load from Cursor Cache and AWR (12.2+)
+               13/11/2024 - Added support to load from AWR for 11.2 and 12.1 using indirect path
+ Author......: Maicon Carneiro (dibiei.blog)
 */
 
 SET VERIFY OFF;

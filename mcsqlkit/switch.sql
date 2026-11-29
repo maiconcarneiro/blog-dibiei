@@ -1,3 +1,13 @@
+/*
+ Script......: switch.sql
+ Description.: Redo log switches per hour (day x hour matrix) for the last 30 days from
+               GV$LOG_HISTORY, with daily total and hourly average.
+ Syntax......: @switch
+ Parameters..: none
+ Example.....: @switch
+ Author......: Maicon Carneiro (dibiei.blog)
+*/
+
 set pages 999 lines 400
 col day format a5
 col h0 format 999

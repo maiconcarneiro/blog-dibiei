@@ -1,13 +1,13 @@
 /*
- script: sp-sysstat-s.sql
- author: Maicon Carneiro (dibiei.blog)
-
- description: History of a SYSSTAT statistic per snapshot over the last N hours: total, per second and per transaction. Bytes are shown in MBytes.
- Source.: STATSPACK (STATS$SYSSTAT)
- inst_id = 0 for all instances (cluster), or the instance number.
-
- usage..: SQL> @sp-sysstat-s <statistic> <hours> <inst_id>
- example: SQL> @sp-sysstat-s "physical read total bytes" 6 1
+ Script......: sp-sysstat-s.sql
+ Description.: History per snapshot of a SYSSTAT statistic from STATSPACK (STATS$SYSSTAT) over the last N hours:
+               total, per second and per transaction. Bytes are shown in MBytes.
+ Syntax......: @sp-sysstat-s <STATISTIC> <HOURS> <INST_ID>
+ Parameters..: STATISTIC - statistic name (use quotes when it has spaces)
+               HOURS     - number of hours
+               INST_ID   - instance number (0 = all instances)
+ Example.....: @sp-sysstat-s "physical read total bytes" 6 1
+ Author......: Maicon Carneiro (dibiei.blog)
 */
 
 set linesize 400

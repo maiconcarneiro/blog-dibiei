@@ -1,10 +1,12 @@
 /*
- Script: asmstats.sql
- Usage: @asmstats.sql
-
- Maicon Carneiro - 20/10/2024
+ Script......: asmstat.sql
+ Description.: ASM I/O statistics (cumulative since startup) from V$ASM_DISK / V$ASM_DISKGROUP, by diskgroup
+               and by disk: reads, writes, avg read/write time (ms) and MB/s.
+ Syntax......: @asmstat
+ Parameters..: none
+ Example.....: @asmstat
+ Author......: Maicon Carneiro (dibiei.blog)
 */
-
 
 SET linesize 300
 SET pages 50

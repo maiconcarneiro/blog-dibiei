@@ -1,13 +1,14 @@
 /*
- script: sp-sysstat-x.sql
- author: Maicon Carneiro (dibiei.blog)
-
- description: Matrix (day x hour) with the total of a SYSSTAT statistic per hour. Values are divided by 1000 in the query and again by 1000 (bytes: by 1024*1024), so bytes are not plain MBytes (known quirk, fixed in the AWR version).
- Source.: STATSPACK (STATS$SYSSTAT)
- inst_id = 0 for all instances (cluster), or the instance number.
-
- usage..: SQL> @sp-sysstat-x <statistic> <days> <inst_id>
- example: SQL> @sp-sysstat-x "physical read total bytes" 7 0
+ Script......: sp-sysstat-x.sql
+ Description.: Matrix (day x hour) with the total of a SYSSTAT statistic per hour from STATSPACK (STATS$SYSSTAT).
+               Values are divided by 1000 in the query and again by 1000 (bytes: by 1024*1024), so bytes are not
+               plain MBytes (known quirk, fixed in the AWR version).
+ Syntax......: @sp-sysstat-x <STATISTIC> <DAYS> <INST_ID>
+ Parameters..: STATISTIC - statistic name (use quotes when it has spaces)
+               DAYS      - number of days
+               INST_ID   - instance number (0 = all instances)
+ Example.....: @sp-sysstat-x "physical read total bytes" 7 0
+ Author......: Maicon Carneiro (dibiei.blog)
 */
 
 set linesize 400
@@ -63,8 +64,8 @@ PROMP INFO: Bytes are converted to MBytes. Other values are divided by 1.000 (Ex
 SET FEEDBACK ON
 
 with statspack as (
-select TRUNC(begin_snap) begin_snap,
-       TO_CHAR(begin_snap,'HH24') as snap_hour,
+select TRUNC(end_snap) begin_snap,
+       TO_CHAR(end_snap,'HH24') as snap_hour,
        round(sum(value_delta/number_factor),2) value_delta
   from (
   select s.dbid,
@@ -72,6 +73,7 @@ select TRUNC(begin_snap) begin_snap,
          s.snap_id, 
          m.name,
          LAG(s.snap_time, 1, null) OVER (PARTITION BY m.name, s.startup_time, s.instance_number ORDER BY s.snap_id) as begin_snap,
+         s.snap_time as end_snap,
          round((value - LAG(value, 1, null) OVER (PARTITION BY m.name, s.startup_time, s.instance_number ORDER BY s.snap_id))/1000,2) AS value_delta,
          (case when m.name like '%bytes%' then 1024*1024 else 1000 end) as number_factor -- convert bytes to mbytes
     from STATS$SNAPSHOT s
@@ -80,8 +82,8 @@ select TRUNC(begin_snap) begin_snap,
      and s.snap_time >= trunc(sysdate-&2)
 	 and (&3 = 0 or m.instance_number = &3)
   )
-group by TRUNC(begin_snap), 
-         TO_CHAR(begin_snap,'HH24')
+group by TRUNC(end_snap), 
+         TO_CHAR(end_snap,'HH24')
 )
 SELECT TRUNC(begin_snap) snap_date,
  SUM (DECODE (snap_hour, '00', value_delta, null)) "h0",

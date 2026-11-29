@@ -1,3 +1,13 @@
+/*
+ Script......: lock2.sql
+ Description.: Lock holders and waiters from GV$LOCK joined with GV$SESSION and GV$PROCESS
+               (lock id1/id2/type, mode held and requested, event, SPID, enqueue name and mode).
+ Syntax......: @lock2
+ Parameters..: none
+ Example.....: @lock2
+ Author......: Maicon Carneiro (dibiei.blog)
+*/
+
 set linesize 400
 col sess format a20
 COL serial# FORMAT A15

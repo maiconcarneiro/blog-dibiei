@@ -1,3 +1,13 @@
+/*
+ Script......: tsize.sql
+ Description.: Size in MB of a table, its indexes and LOBs (DBA_SEGMENTS) with the total,
+               plus the size of each index.
+ Syntax......: @tsize <OWNER> <TABLE_NAME>
+ Parameters..: OWNER      - table owner (uppercase)
+               TABLE_NAME - table name (uppercase)
+ Example.....: @tsize SOE ORDERS
+ Author......: Maicon Carneiro (dibiei.blog)
+*/
 
 set pages 50
 set linesize 400

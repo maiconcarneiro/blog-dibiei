@@ -1,10 +1,15 @@
 /*
- Script to generate a matrix with the instance's DB Time by day and hour
- Syntax: SQL>@dbtime <Qty. Days> <Inst ID> (Where Inst ID = 0 sums all instances in the cluster)
- Example: SQL>@dbtime 30 1
- 
- Maicon Carneiro | Salvador-BA, 11/11/2022
+ Script......: awr-cputime.sql
+ Description.: Matrix (day x hour) with the DB CPU time (minutes) from AWR DBA_HIST_SYS_TIME_MODEL.
+               Called by cputime.sql when _REPO_TYPE = awr.
+ Syntax......: @awr-cputime <DAYS> <INST_ID>
+ Parameters..: DAYS       - number of days to report (since trunc(sysdate) - DAYS)
+               INST_ID    - instance number (0 = all instances)
+ Example.....: @awr-cputime 30 0
+ Note........: negative values can be displayed if the instance restarted between 2 snapshots
+ Author......: Maicon Carneiro (dibiei.blog)
 */
+
 
 set verify off
 set feedback off
@@ -62,12 +67,12 @@ from (
     select min(s.startup_time) as startup_time,
 	       s.instance_number,
 	       s.snap_id, 
-           min(s.begin_interval_time) as begin_snap,
+           min(s.end_interval_time) as begin_snap,
            sum(m.value)/1000/1000 as value
     from dba_hist_snapshot s
     join dba_hist_sys_time_model m on (s.snap_id = m.snap_id and s.dbid = m.dbid and s.instance_number = m.instance_number)
     where 1=1
-    and s.begin_interval_time >= trunc(sysdate)-&1
+    and s.end_interval_time >= trunc(sysdate)-&1
     and m.stat_name = 'DB CPU'
 	and (&2 = 0 or s.instance_number = &2)
     group by s.snap_id, s.instance_number

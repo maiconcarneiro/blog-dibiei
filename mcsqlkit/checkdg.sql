@@ -1,3 +1,13 @@
+/*
+ Script......: checkdg.sql
+ Description.: Data Guard / standby health check: controlfile SCN, V$MANAGED_STANDBY processes,
+               V$DATAGUARD_STATS, last applied log sequence and datafile header checkpoint times.
+ Syntax......: @checkdg
+ Parameters..: none
+ Example.....: @checkdg
+ Author......: Maicon Carneiro (dibiei.blog)
+*/
+
 SET FEEDBACK OFF
 
 PROMPT

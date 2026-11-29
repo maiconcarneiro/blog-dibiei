@@ -1,13 +1,16 @@
 /*
- Script to query metrics from STATSPACK for an specific SQL ID
- Syntax: @sp-hs <SQL_ID> <QT. DAYS> <INST ID>
-  
-  Examples:
-   @sp-hs 29qp10usqkqh0 30 0
-   @sp-hs 29qp10usqkqh0 15 1
-
- Author: Maicon Carneiro | dibiei.blog
+ Script......: sp-hs.sql
+ Description.: History per day of a SQL_ID from STATSPACK (STATS$SQL_SUMMARY): executions and averages per
+               execution of buffer gets, disk reads, rows, CPU, application wait and elapsed time.
+ Syntax......: @sp-hs <SQL_ID> <DAYS> <INST_ID>
+ Parameters..: SQL_ID  - SQL id
+               DAYS    - number of days
+               INST_ID - instance number (0 = all instances)
+ Example.....: @sp-hs 29qp10usqkqh0 30 0
+               @sp-hs 29qp10usqkqh0 15 1
+ Author......: Maicon Carneiro (dibiei.blog)
 */
+
 SET FEEDBACK OFF
 alter session set nls_date_format='yyyy-mm-dd Dy';
 
@@ -84,8 +87,8 @@ with sp_sql_stat as (
 order by s.dbid, s.instance_number, s.snap_id
 )
 select sql_id,
-       trunc(begin_interval_time)                                       as report_date,
-       to_char(min(begin_interval_time),'hh24:mi')                      as start_time,
+       trunc(end_interval_time)                                         as report_date,
+       to_char(min(end_interval_time),'hh24:mi')                        as start_time,
        to_char(max(end_interval_time),'hh24:mi')                        as end_time,
        sum(executions_delta)                                            as Execs,
        sum(buffer_gets_delta)                / greatest(sum(executions_delta),1) as Buffer_Gets,
@@ -98,5 +101,5 @@ select sql_id,
  where 1=1
    and executions_delta > 0
    and begin_interval_time is not null
-group by sql_id, trunc(begin_interval_time)
+group by sql_id, trunc(end_interval_time)
 order by 2;

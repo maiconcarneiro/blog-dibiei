@@ -1,3 +1,13 @@
+/*
+ Script......: lspatches.sql
+ Description.: Lists the SQL Patches from DBA_SQL_PATCHES (name, signature, created, status,
+               force matching and the first 50 characters of the SQL text).
+ Syntax......: @lspatches
+ Parameters..: none
+ Example.....: @lspatches
+ Author......: Maicon Carneiro (dibiei.blog)
+*/
+
 SET LINESIZE 300
 COL NAME FORMAT A30
 COL SIGNATURE FORMAT 999999999999999999999

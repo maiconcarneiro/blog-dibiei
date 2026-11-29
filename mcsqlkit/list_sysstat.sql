@@ -1,3 +1,12 @@
+/*
+ Script......: list_sysstat.sql
+ Description.: Searches V$STATNAME for statistic names matching a pattern (class, statistic# and name).
+ Syntax......: @list_sysstat <PATTERN>
+ Parameters..: PATTERN - part of the statistic name (case-insensitive)
+ Example.....: @list_sysstat redo
+ Author......: Maicon Carneiro (dibiei.blog)
+*/
+
 set linesize 200
 set pages 50
 col class format 9999

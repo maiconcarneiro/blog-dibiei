@@ -1,9 +1,16 @@
 /*
- Script to generate a matrix with OS statistics captured by AWR by day and hour
- Syntax: SQL>@osstat_helper <STAT_NAME> <Qty. Days> <Inst ID> <Aggregation type>
- Example: SQL>@osstat_helper SYS_TIME 30 1 avg
- 
- Maicon Carneiro | Salvador-BA, 01/11/2024
+ Script......: osstat_helper.sql
+ Description.: Day x hour matrix of an OS statistic captured by AWR (DBA_HIST_OSSTAT).
+               TIME stats are computed as the delta between snapshots, BYTES stats are shown in MB.
+               Helper called by osstat.sql.
+ Syntax......: @osstat_helper <STAT_NAME> <DAYS> <INST_ID> <AGGR_FUNC>
+ Parameters..: STAT_NAME - DBA_HIST_OSSTAT stat name (e.g. SYS_TIME, BUSY_TIME, LOAD)
+               DAYS      - number of days back from today
+               INST_ID   - instance number (0 = all instances)
+               AGGR_FUNC - aggregation function per hour (avg, sum, max, min)
+ Example.....: @osstat_helper SYS_TIME 30 1 avg
+ Created.....: Salvador-BA, 01/11/2024
+ Author......: Maicon Carneiro (dibiei.blog)
 */
 
 set verify off
@@ -55,13 +62,13 @@ from (
            min(s.startup_time) as startup_time,
 	       s.instance_number,
 		   s.snap_id, 
-           min(s.begin_interval_time) as begin_snap,
+           min(s.end_interval_time) as begin_snap,
            sum(m.value) as value
     from dba_hist_snapshot s
     join dba_hist_osstat m on (s.snap_id = m.snap_id and s.dbid = m.dbid and s.instance_number = m.instance_number)
     where 1=1
     and m.stat_name = upper('&1')
-    and s.begin_interval_time >= trunc(sysdate)-&2
+    and s.end_interval_time >= trunc(sysdate)-&2
 	and (&3 = 0 or s.instance_number = &3)
     group by stat_name, s.snap_id, s.instance_number
  )

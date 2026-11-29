@@ -1,3 +1,13 @@
+/*
+ Script......: pw_notes.sql
+ Description.: Shows, for each AWR plan of a SQL_ID (DBA_HIST_SQL_PLAN), whether it is an adaptive plan
+               (adaptive_plan info parsed from OTHER_XML).
+ Syntax......: @pw_notes <SQL_ID>
+ Parameters..: SQL_ID - SQL id to check
+ Example.....: @pw_notes a6gfw65g1ggum
+ Author......: Maicon Carneiro (dibiei.blog)
+*/
+
 set linesize 400
 col sql_id format a15
 col plan_hash_value HEADING "Plan|Hash Value"  format 99999999999999

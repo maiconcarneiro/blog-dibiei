@@ -1,14 +1,14 @@
-
-
 /*
- Script to query metrics from AWR for an specific SQL ID 
- Syntax...: @pw2 <SQL_ID> <PLAN_HASH_VALUE>
- Example..: @pw a6gfw65g1ggum 837656283
-   
- Author: Maicon Carneiro | dibiei.blog
-
- Reference:
-  https://docs.oracle.com/en/database/oracle/oracle-database/19/arpls/DBMS_XPLAN.html#GUID-D416125C-FED5-4704-A371-B5EECFCE1429
+ Script......: pw2.sql
+ Description.: Displays the execution plan of a SQL_ID / plan hash value stored in AWR for a given container (CON_ID)
+               using DBMS_XPLAN.DISPLAY_WORKLOAD_REPOSITORY (ALL ALLSTATS +OUTLINE +PEEKED_BINDS +ADAPTIVE ...).
+ Syntax......: @pw2 <SQL_ID> <PLAN_HASH_VALUE> <CON_ID>
+ Parameters..: SQL_ID          - SQL id
+               PLAN_HASH_VALUE - plan hash value to display
+               CON_ID          - container id whose DBID is used as con_dbid (from V$CONTAINERS)
+ Example.....: @pw2 a6gfw65g1ggum 837656283 3
+ Reference...: https://docs.oracle.com/en/database/oracle/oracle-database/19/arpls/DBMS_XPLAN.html#GUID-D416125C-FED5-4704-A371-B5EECFCE1429
+ Author......: Maicon Carneiro (dibiei.blog)
 */
 
 set pages 4000

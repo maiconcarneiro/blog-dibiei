@@ -1,3 +1,13 @@
+/*
+ Script......: spx.sql
+ Description.: Parallel execution sessions from GV$PX_SESSION with the query coordinator session info
+               (machine, program, OS user, user, SQL_ID) and server group/set, degree and requested degree.
+ Syntax......: @spx
+ Parameters..: none
+ Example.....: @spx
+ Author......: Maicon Carneiro (dibiei.blog)
+*/
+
 set linesize 300
 set pagesize 100
 col machine format a20 trunc

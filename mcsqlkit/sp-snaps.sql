@@ -1,10 +1,11 @@
 /*
- Script to generate a matrix with the list of AWR SNAP ID for the start of each hour of the day
- Syntax: SQL>@snaps <Qty. Days>
- Example: SQL>@snaps 30
- 
- Maicon Carneiro | Salvador-BA, 23/11/2022 : snaps.sql created for AWR
- Maicon Carneiro | Salvador-BA, 22/05/2025 : sp-snaps.sql adapted for STATSPACK
+ Script......: sp-snaps.sql
+ Description.: Matrix (day x hour) with the first STATSPACK snapshot id (STATS$SNAPSHOT) of each hour.
+ Syntax......: @sp-snaps <DAYS>
+ Parameters..: DAYS - number of days
+ Example.....: @sp-snaps 30
+ History.....: 23/11/2022 snaps.sql created for AWR, 22/05/2025 sp-snaps.sql adapted for STATSPACK
+ Author......: Maicon Carneiro (dibiei.blog)
 */
 
 set verify off

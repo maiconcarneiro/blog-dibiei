@@ -1,8 +1,17 @@
 /*
- Script to query IO metrcis from at database level using AWR
- Originally from mig360 (Alex Zaballa @ enkitec)
-
- Maicon Carneiro: Adapted to group by DATE and allow change the aggregation function dynamically.
+ Script......: iops_helper.sql
+ Description.: Physical IOPS and MBPS history (read, write incl. redo, total) from DBA_HIST_SYSMETRIC_SUMMARY,
+               grouped by a given column and aggregated with a given function.
+               Helper called by iops.sql (per day) and iops2.sql (per snapshot), not meant to be called directly.
+ Syntax......: @iops_helper <GROUP_COLUMN> <DAYS> <INST_ID> <AGGR_FUNC>
+ Parameters..: GROUP_COLUMN - column used to group the rows (begin_time = per day, snap_id = per snapshot)
+               DAYS         - number of days back from sysdate (expressions like 6/24 are accepted)
+               INST_ID      - instance number (0 = all instances)
+               AGGR_FUNC    - aggregation function applied to the metrics (sum, avg, max, min)
+ Example.....: @iops_helper begin_time 7 0 sum
+ Credits.....: Originally from mig360 (Alex Zaballa at enkitec).
+               Adapted to group by DATE and allow changing the aggregation function dynamically.
+ Adapted by..: Maicon Carneiro (dibiei.blog)
 */
 
 def AGGR_FUNC='&4'

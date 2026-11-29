@@ -1,3 +1,13 @@
+/*
+ Script......: s.sql
+ Description.: Active user sessions from GV$SESSION: instance, SID, serial#, machine, user, module, SQL_ID,
+               last execution start, seconds running and current event.
+ Syntax......: @s <INST_ID>
+ Parameters..: INST_ID - instance number (0 = all instances)
+ Example.....: @s 0
+ Author......: Maicon Carneiro (dibiei.blog)
+*/
+
 set feedback off
 set verify off
 set pagesize 1000

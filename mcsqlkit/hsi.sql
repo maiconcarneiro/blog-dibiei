@@ -1,3 +1,14 @@
+/*
+ Script......: hsi.sql
+ Description.: History of a SQL_ID per snapshot, instance and plan hash value from AWR (DBA_HIST_SQLSTAT):
+               snapshot begin/end time, executions and averages per execution.
+ Syntax......: @hsi <SQL_ID> <DAYS> <INST_ID>
+ Parameters..: SQL_ID  - SQL identifier
+               DAYS    - number of days to look back (from trunc(sysdate))
+               INST_ID - instance number (0 = all instances)
+ Example.....: @hsi c3bpu9sapxhpw 2 0
+ Author......: Maicon Carneiro (dibiei.blog)
+*/
 
 set feedback off
 SET VERIFY OFF
@@ -36,7 +47,7 @@ PROMP
 select sql_id,
 plan_hash_value,
 a.snap_id, a.instance_number as inst_id,
-min(b.begin_interval_time)                                       as report_date,
+min(b.end_interval_time)                                         as report_date,
 to_char(min(b.begin_interval_time),'hh24:mi:ss')                 as start_time,
 to_char(max(b.end_interval_time),'hh24:mi:ss')                   as end_time,
 sum(executions_delta)                                            as Execs,
@@ -50,7 +61,7 @@ join dba_hist_snapshot b on (a.dbid = b.dbid and a.snap_id = b.snap_id and a.ins
 where 1=1
 and sql_id in ('&1')
 --and executions_delta > 0
-and b.begin_interval_time >= trunc(sysdate) - &2
+and b.end_interval_time >= trunc(sysdate) - &2
 and (&3 = 0 or b.instance_number = &3)
 group by sql_id, plan_hash_value, a.snap_id,  a.instance_number
 order by snap_id, inst_id, plan_hash_value;

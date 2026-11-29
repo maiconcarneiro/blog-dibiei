@@ -1,3 +1,13 @@
+/*
+ Script......: tw_new.sql
+ Description.: Spools the full SQL text of a SQL_ID from AWR (DBA_HIST_SQLTEXT) to the file
+               sqltext_<SQL_ID>.sql in the current directory.
+ Syntax......: @tw_new <SQL_ID>
+ Parameters..: SQL_ID - SQL identifier
+ Example.....: @tw_new g81cbrq5yamf5
+ Author......: Maicon Carneiro (dibiei.blog)
+*/
+
 set feedback off
 set heading off
 set verify off

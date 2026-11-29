@@ -1,3 +1,12 @@
+/*
+ Script......: size.sql
+ Description.: Size in MBytes of a segment from DBA_SEGMENTS, grouped by owner, segment type and segment name.
+ Syntax......: @size <SEGMENT_NAME>
+ Parameters..: SEGMENT_NAME - segment name (converted to upper case)
+ Example.....: @size EMPLOYEES
+ Author......: Maicon Carneiro (dibiei.blog)
+*/
+
 set linesize 400
 SET PAGES 100
 COL OWNER FORMAT A20

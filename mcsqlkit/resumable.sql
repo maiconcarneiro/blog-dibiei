@@ -1,3 +1,13 @@
+/*
+ Script......: resumable.sql
+ Description.: Lists suspended resumable sessions from DBA_RESUMABLE (with SQL_ID from GV$SESSION):
+               status, timeout in minutes, start/suspend time and the error message.
+ Syntax......: @resumable
+ Parameters..: none
+ Example.....: @resumable
+ Author......: Maicon Carneiro (dibiei.blog)
+*/
+
 SET LINESIZE 300
 SET PAGESIZE 500
 COL SID FORMAT 99999

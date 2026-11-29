@@ -1,3 +1,15 @@
+/*
+ Script......: sp-topgets.sql
+ Description.: TOP 20 SQL statements by buffer gets between two STATSPACK snapshots (STATS$SQL_SUMMARY),
+               with executions, gets per execution, % of session logical reads, elapsed, % CPU / % IO and CPU time.
+ Syntax......: @sp-topgets <BEGIN_SNAP> <END_SNAP> <INST_ID>
+ Parameters..: BEGIN_SNAP - initial Statspack snapshot id
+               END_SNAP   - final Statspack snapshot id
+               INST_ID    - instance number (0 = all instances)
+ Example.....: @sp-topgets 1200 1210 0
+ Author......: Maicon Carneiro (dibiei.blog)
+*/
+
 set feedback off
 set pages 50
 set head on

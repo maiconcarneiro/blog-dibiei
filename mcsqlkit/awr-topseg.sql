@@ -1,3 +1,12 @@
+/*
+ Script......: awr-topseg.sql
+ Description.: Menu listing the available Top Segments scripts (topseglr, topsegpr, topsegbusy...) and their syntax.
+               Called by topseg.sql when _REPO_TYPE = awr.
+ Syntax......: @awr-topseg
+ Parameters..: none
+ Example.....: @awr-topseg
+ Author......: Maicon Carneiro (dibiei.blog)
+*/
 
 PROMP ********************************************************************************
 PROMP Top Segments in AWR

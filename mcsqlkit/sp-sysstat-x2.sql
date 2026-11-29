@@ -1,13 +1,13 @@
 /*
- script: sp-sysstat-x2.sql
- author: Maicon Carneiro (dibiei.blog)
-
- description: Matrix (day x hour) with the per second rate of a SYSSTAT statistic per hour. Bytes are shown in MBytes, other values are divided by 1000.
- Source.: STATSPACK (STATS$SYSSTAT)
- inst_id = 0 for all instances (cluster), or the instance number.
-
- usage..: SQL> @sp-sysstat-x2 <statistic> <days> <inst_id>
- example: SQL> @sp-sysstat-x2 "redo size" 7 0
+ Script......: sp-sysstat-x2.sql
+ Description.: Matrix (day x hour) with the per second rate of a SYSSTAT statistic per hour from STATSPACK
+               (STATS$SYSSTAT). Bytes are shown in MBytes, other values are divided by 1000.
+ Syntax......: @sp-sysstat-x2 <STATISTIC> <DAYS> <INST_ID>
+ Parameters..: STATISTIC - statistic name (use quotes when it has spaces)
+               DAYS      - number of days
+               INST_ID   - instance number (0 = all instances)
+ Example.....: @sp-sysstat-x2 "redo size" 7 0
+ Author......: Maicon Carneiro (dibiei.blog)
 */
 
 set linesize 400
@@ -62,8 +62,8 @@ PROMP
 SET FEEDBACK ON
 
 with statspack as (
-select TRUNC(begin_snap) begin_snap,
-       TO_CHAR(begin_snap,'HH24') as snap_hour,
+select TRUNC(end_snap) begin_snap,
+       TO_CHAR(end_snap,'HH24') as snap_hour,
        round(sum(value_delta/number_factor) / greatest(sum(elapsed_secs),1) ,2) as value_per_sec
   from (
   select  /*+ MATERIALIZE */ s.dbid,
@@ -71,6 +71,7 @@ select TRUNC(begin_snap) begin_snap,
          s.snap_id, 
          m.name,
          LAG(s.snap_time, 1, null) OVER (PARTITION BY m.name, s.startup_time, s.instance_number ORDER BY s.snap_id) as begin_snap,
+         s.snap_time as end_snap,
          round((s.snap_time 
                - LAG(s.snap_time, 1, null) OVER (PARTITION BY m.name, s.startup_time, s.instance_number ORDER BY s.snap_id)
               ) * 24*60*60,2) elapsed_secs,
@@ -82,8 +83,8 @@ select TRUNC(begin_snap) begin_snap,
      and s.snap_time >= trunc(sysdate)-&2
 	 and (&3 = 0 or m.instance_number = &3)
   )
-group by TRUNC(begin_snap), 
-         TO_CHAR(begin_snap,'HH24')
+group by TRUNC(end_snap), 
+         TO_CHAR(end_snap,'HH24')
 )
 SELECT TRUNC(begin_snap) snap_date,
  SUM (DECODE (snap_hour, '00', value_per_sec, null)) "h0",

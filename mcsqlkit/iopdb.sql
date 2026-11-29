@@ -1,3 +1,14 @@
+/*
+ Script......: iopdb.sql
+ Description.: IO Resource Manager metric history of a PDB from V$RSRCPDBMETRIC_HISTORY
+               (IOPS, IO MBPS, throttle-exempt IOPS/MBPS and avg IO throttle per interval).
+ Syntax......: @iopdb <PDB_NAME>
+ Parameters..: PDB_NAME - name of the pluggable database
+ Example.....: @iopdb PDB1
+ Note........: Run from the CDB root (uses CDB_PDBS).
+ Author......: Maicon Carneiro (dibiei.blog)
+*/
+
 set feedback off
 ALTER SESSION SET NLS_DATE_FORMAT='YYYY-MM-DD HH24:MI'; 
 ALTER SESSION SET NLS_TIMESTAMP_FORMAT='YYYY-MM-DD HH24:MI'; 

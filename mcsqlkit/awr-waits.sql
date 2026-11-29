@@ -1,8 +1,13 @@
 /*
- Script to generate a matrix with the event waits count per hour
- Syntax: SQL>@waits '<event name>' <days> <inst_id> 
- 
- Maicon Carneiro | Salvador-BA, 2022-11-10
+ Script......: awr-waits.sql
+ Description.: Matrix (day x hour) with the number of waits of a wait event from AWR DBA_HIST_SYSTEM_EVENT.
+               Values are displayed in thousands.
+ Syntax......: @awr-waits <EVENT_NAME> <DAYS> <INST_ID>
+ Parameters..: EVENT_NAME - wait event name
+               DAYS       - number of days to report (since trunc(sysdate) - DAYS)
+               INST_ID    - instance number (0 = all instances)
+ Example.....: @awr-waits "log file sync" 7 0
+ Author......: Maicon Carneiro (dibiei.blog)
 */
 
 set feedback off
@@ -67,7 +72,7 @@ from (
 select
   s.instance_number inst_id,
   s.snap_id,
-  s.begin_interval_time begin_snap,
+  s.end_interval_time begin_snap,
   s.end_interval_time end_snap,
   total_waits-lag(total_waits, 1, total_waits) over
    (partition by s.startup_time, s.instance_number, stats.event_name order by s.snap_id) total_waits,
@@ -81,7 +86,7 @@ from (
   and stats.snap_id=s.snap_id
   and stats.dbid=s.dbid
   and s.dbid = (&_DBID)
-  and s.begin_interval_time >= trunc(sysdate) - &2
+  and s.end_interval_time >= trunc(sysdate) - &2
   and (&3 = 0 or s.instance_number = &3) 
 order by snap_id
 ) where snap_id > min_snap_id 
