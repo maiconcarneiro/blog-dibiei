@@ -1,0 +1,1 @@
+@&_REPO_TYPE-waits.sql '&1' &2 &3
