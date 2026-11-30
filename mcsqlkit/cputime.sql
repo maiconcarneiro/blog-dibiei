@@ -1,6 +1,6 @@
 /*
  Script......: cputime.sql
- Description.: Matrix (day x hour) with the DB CPU time. Dispatches to awr-cputime or sp-cputime
+ Description.: Matrix (day x hour) with the DB CPU time. Dispatches to awr/awr-cputime or sp/sp-cputime
                according to _REPO_TYPE.
  Syntax......: @cputime <DAYS> <INST_ID>
  Parameters..: DAYS       - number of days to report
@@ -9,4 +9,4 @@
  Author......: Maicon Carneiro (dibiei.blog)
 */
 
-@&_REPO_TYPE-cputime.sql &1 &2
+@&_REPO_TYPE/&_REPO_TYPE-cputime.sql &1 &2

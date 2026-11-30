@@ -1,7 +1,7 @@
 /*
  Script......: hs.sql
  Description.: History of a SQL_ID per day (executions and averages per execution).
-               Dispatches to awr-hs.sql or sp-hs.sql according to _REPO_TYPE.
+               Dispatches to awr/awr-hs.sql or sp/sp-hs.sql according to _REPO_TYPE.
  Syntax......: @hs <SQL_ID> <DAYS> <INST_ID>
  Parameters..: SQL_ID  - SQL identifier
                DAYS    - number of days to look back (from trunc(sysdate))
@@ -10,4 +10,4 @@
  Author......: Maicon Carneiro (dibiei.blog)
 */
 
-@&_REPO_TYPE-hs.sql &1 &2 &3
+@&_REPO_TYPE/&_REPO_TYPE-hs.sql &1 &2 &3

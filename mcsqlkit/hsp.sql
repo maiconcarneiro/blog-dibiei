@@ -1,7 +1,7 @@
 /*
  Script......: hsp.sql
  Description.: History of a SQL_ID per day and plan hash value.
-               Dispatches to awr-hsp.sql or sp-hsp.sql according to _REPO_TYPE (not supported with Statspack).
+               Dispatches to awr/awr-hsp.sql or sp/sp-hsp.sql according to _REPO_TYPE (not supported with Statspack).
  Syntax......: @hsp <SQL_ID> <DAYS> <INST_ID>
  Parameters..: SQL_ID  - SQL identifier
                DAYS    - number of days to look back (from trunc(sysdate))
@@ -10,4 +10,4 @@
  Author......: Maicon Carneiro (dibiei.blog)
 */
 
-@&_REPO_TYPE-hsp.sql &1 &2 &3
+@&_REPO_TYPE/&_REPO_TYPE-hsp.sql &1 &2 &3

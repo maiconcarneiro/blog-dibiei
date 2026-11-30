@@ -30,8 +30,6 @@ col disk_read_avg heading "Disk Read avg" format 999,999,999.99
 col app_wait_time heading "App Wait Time (secs)" format 999,999,999.99
 col app_wait_time_avg heading "App Wait Time avg" format 999,999,999.99
 
-col sql_text format
-
 -- get the instance name
 column NODE new_value VNODE 
 SET termout off
@@ -41,7 +39,7 @@ SET termout ON
 
 -- report summary
 PROMP
-PROMP Metric....: TOP 20 SQL by DB Time (STATSPACK)
+PROMP Metric....: TOP 20 SQL by Application Wait Time (STATSPACK)
 PROMP Snapshots.: &1 &2 (&_START_DATE to &_END_DATE)
 PROMP Instance..: &VNODE
 PROMP
@@ -127,7 +125,7 @@ from (
     --and begin_interval_time is not null
   group by h.sql_id
            --,dbms_lob.substr(t.text_subset,50,1)
-  order by app_wait_time desc
+  order by app_wait_time desc, elapsed desc
   )
 ) x where rownum <= 20;
 

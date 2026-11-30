@@ -1,12 +1,12 @@
 /*
- Script......: execs2.sql
+ Script......: awr-execs2.sql
  Description.: Matrix (day x hour) with the execution count of a SQL_ID from AWR (DBA_HIST_SQLSTAT),
                values shown in thousands of executions (older variant of awr-execs.sql).
- Syntax......: @execs2 <SQL_ID> <DAYS> <INST_ID>
+ Syntax......: @awr/awr-execs2 <SQL_ID> <DAYS> <INST_ID>
  Parameters..: SQL_ID  - SQL identifier
                DAYS    - number of days to look back (from trunc(sysdate))
                INST_ID - instance number (0 = all instances)
- Example.....: @execs2 c3bpu9sapxhpw 10 1
+ Example.....: @awr/awr-execs2 c3bpu9sapxhpw 10 1
  Created.....: 11/11/2022 (Salvador-BA)
  Author......: Maicon Carneiro (dibiei.blog)
 */

@@ -1,7 +1,7 @@
 /*
  Script......: sysstat-d.sql
  Description.: History of a SYSSTAT statistic per day: total, per second and per transaction.
-               Dispatches to awr-sysstat-d.sql or sp-sysstat-d.sql according to _REPO_TYPE (see use_awr.sql).
+               Dispatches to awr/awr-sysstat-d.sql or sp/sp-sysstat-d.sql according to _REPO_TYPE (see use_awr.sql).
  Syntax......: @sysstat-d <STAT_NAME> <DAYS> <INST_ID>
  Parameters..: STAT_NAME - statistic name (double quotes if it has spaces)
                DAYS      - number of days to report
@@ -10,4 +10,4 @@
  Author......: Maicon Carneiro (dibiei.blog)
 */
 
-@&_REPO_TYPE-sysstat-d.sql "&1" &2 &3
+@&_REPO_TYPE/&_REPO_TYPE-sysstat-d.sql "&1" &2 &3

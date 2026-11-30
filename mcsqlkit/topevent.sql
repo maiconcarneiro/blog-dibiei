@@ -1,7 +1,7 @@
 /*
  Script......: topevent.sql
  Description.: TOP 20 foreground wait events between two snapshots.
-               Dispatches to awr-topevent.sql or sp-topevent.sql according to _REPO_TYPE.
+               Dispatches to awr/awr-topevent.sql or sp/sp-topevent.sql according to _REPO_TYPE.
  Syntax......: @topevent <BEGIN_SNAP> <END_SNAP> <INST_ID>
  Parameters..: BEGIN_SNAP - initial snapshot id
                END_SNAP   - final snapshot id
@@ -10,4 +10,4 @@
  Author......: Maicon Carneiro (dibiei.blog)
 */
 
-@&_REPO_TYPE-topevent.sql &1 &2 &3
+@&_REPO_TYPE/&_REPO_TYPE-topevent.sql &1 &2 &3

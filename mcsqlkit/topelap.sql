@@ -1,7 +1,7 @@
 /*
  Script......: topelap.sql
  Description.: TOP 20 SQL statements by elapsed time (DB time) between two snapshots.
-               Dispatches to awr-topelap.sql or sp-topelap.sql according to _REPO_TYPE.
+               Dispatches to awr/awr-topelap.sql or sp/sp-topelap.sql according to _REPO_TYPE.
  Syntax......: @topelap <BEGIN_SNAP> <END_SNAP> <INST_ID>
  Parameters..: BEGIN_SNAP - initial snapshot id
                END_SNAP   - final snapshot id
@@ -10,4 +10,4 @@
  Author......: Maicon Carneiro (dibiei.blog)
 */
 
-@&_REPO_TYPE-topelap.sql &1 &2 &3
+@&_REPO_TYPE/&_REPO_TYPE-topelap.sql &1 &2 &3

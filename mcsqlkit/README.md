@@ -19,7 +19,7 @@ SQL> @login
 
 ### AWR or Statspack
 
-Many reports exist in two versions: `awr-<name>.sql` (AWR, needs the Diagnostics Pack) and `sp-<name>.sql` (Statspack). `login.sql` picks the repository automatically: `awr` on Enterprise Edition with `control_management_pack_access` set to `DIAGNOSTIC...`, otherwise `sp`. Run the short wrapper name (for example `@hs`, `@topcpu` or `@dbtime`) and it calls the right version. `@use_awr` forces AWR.
+Many reports exist in two versions: `awr/awr-<name>.sql` (AWR, needs the Diagnostics Pack) and `sp/sp-<name>.sql` (Statspack). `login.sql` picks the repository automatically: `awr` on Enterprise Edition with `control_management_pack_access` set to `DIAGNOSTIC...`, otherwise `sp`. Run the short wrapper name (for example `@hs`, `@topcpu` or `@dbtime`) and it calls the right version. `@use_awr` forces AWR.
 
 ### Conventions
 
@@ -33,7 +33,7 @@ Many reports exist in two versions: `awr-<name>.sql` (AWR, needs the Diagnostics
 
 ## AWR / Statspack wrappers
 
-These call `awr-<name>` or `sp-<name>` according to `_REPO_TYPE`.
+These call `awr/awr-<name>` or `sp/sp-<name>` according to `_REPO_TYPE`.
 
 | Script | Description | Syntax | Example |
 |---|---|---|---|
@@ -62,11 +62,11 @@ These call `awr-<name>` or `sp-<name>` according to `_REPO_TYPE`.
 
 ## AWR
 
-Each `awr-<name>.sql` wrapped above can also be run directly with the same syntax (for example `@awr-hs c3bpu9sapxhpw 30 0`). Other AWR scripts:
+Each `awr/awr-<name>.sql` wrapped above can also be run directly with the same syntax (for example `@awr/awr-hs c3bpu9sapxhpw 30 0`). Other AWR scripts:
 
 | Script | Description | Syntax | Example |
 |---|---|---|---|
-| `awr-snaps2.sql` | List of AWR snapshots with begin and end interval time. | `@awr-snaps2 <DAYS>` | `@awr-snaps2 2` |
+| `awr/awr-snaps2.sql` | List of AWR snapshots with begin and end interval time. | `@awr/awr-snaps2 <DAYS>` | `@awr/awr-snaps2 2` |
 | `awrconfig.sql` | AWR settings (snapshot interval, retention, TOPNSQL) for non-CDB and CDB/PDB. | `@awrconfig` | `@awrconfig` |
 | `create_snap.sql` | Creates a manual AWR snapshot. | `@create_snap` | `@create_snap` |
 | `getawr.sql` | Interactive AWR HTML report generated on the client side (RAC Global supported). | `@getawr` | `@getawr` |
@@ -76,12 +76,12 @@ Each `awr-<name>.sql` wrapped above can also be run directly with the same synta
 | `hs2.sql` | SQL_ID history per day from AWR plus current GV$SQL totals. | `@hs2 <SQL_ID> <DAYS> <INST_ID>` | `@hs2 29qp10usqkqh0 30 0` |
 | `hsi.sql` | SQL_ID history per snapshot, instance and plan hash value. | `@hsi <SQL_ID> <DAYS> <INST_ID>` | `@hsi c3bpu9sapxhpw 2 0` |
 | `hss.sql` | Summary per plan hash value of a SQL_ID over the whole AWR retention. | `@hss <SQL_ID>` | `@hss c3bpu9sapxhpw` |
-| `awr-hsp2.sql` | SQL_ID history per day and plan with Exadata offload metrics (% IO saved), plus a per-snapshot listing. | `@awr-hsp2 <SQL_ID> <DAYS> <INST_ID>` | `@awr-hsp2 dscrhpdxkfj5c 30 0` |
+| `awr/awr-hsp2.sql` | SQL_ID history per day and plan with Exadata offload metrics (% IO saved), plus a per-snapshot listing. | `@awr/awr-hsp2 <SQL_ID> <DAYS> <INST_ID>` | `@awr/awr-hsp2 dscrhpdxkfj5c 30 0` |
 | `hsp_io.sql` | Daily IO metrics per execution of a SQL_ID (reads, IO wait, offload, interconnect). | `@hsp_io <SQL_ID> <DAYS> <INST_ID>` | `@hsp_io c3bpu9sapxhpw 30 0` |
 | `ch3.sql` | Per-snapshot history of a SQL_ID with plan, avg time, rows and the TOP 5 ASH events. | `@ch3 <SQL_ID> <DAYS>` | `@ch3 7h35uxf5uhmm1 7` |
 | `elap.sql` | Day x hour matrix of the avg elapsed time per execution of a SQL_ID. | `@elap <SQL_ID> <DAYS> <INST_ID> <UNIT>` | `@elap c3bpu9sapxhpw 10 1 ms` |
 | `elapms.sql` / `elapsec.sql` / `elapmin.sql` | Shortcuts for `elap.sql` in ms, seconds or minutes. | `@elapsec <SQL_ID> <DAYS> <INST_ID>` | `@elapsec c3bpu9sapxhpw 10 0` |
-| `execs2.sql` | Older variant of the execution matrix (values in thousands). | `@execs2 <SQL_ID> <DAYS> <INST_ID>` | `@execs2 c3bpu9sapxhpw 10 1` |
+| `awr/awr-execs2.sql` | Older variant of the execution matrix (values in thousands). | `@awr/awr-execs2 <SQL_ID> <DAYS> <INST_ID>` | `@awr/awr-execs2 c3bpu9sapxhpw 10 1` |
 | `dif_awr.sql` | Compares the best avg elapsed time per SQL/plan since a date with earlier AWR history (new, better or worse). | `@dif_awr <YYYY-MM-DD>` | `@dif_awr 2024-10-01` |
 | `iops.sql` | Daily physical IOPS and MBPS (read, write, total) from the sysmetric summary. | `@iops <DAYS> <INST_ID>` | `@iops 7 0` |
 | `iops2.sql` | Physical IOPS and MBPS per snapshot for the last N hours. | `@iops2 <HOURS> <INST_ID>` | `@iops2 6 0` |
@@ -96,13 +96,13 @@ Each `awr-<name>.sql` wrapped above can also be run directly with the same synta
 
 ## Statspack
 
-Each `sp-<name>.sql` is the Statspack version of the matching AWR report and uses the same syntax (for example `@sp-topcpu 1200 1210 0`). Statspack-only extras:
+Each `sp/sp-<name>.sql` is the Statspack version of the matching AWR report and uses the same syntax (for example `@sp/sp-topcpu 1200 1210 0`). Statspack-only extras:
 
 | Script | Description | Syntax | Example |
 |---|---|---|---|
-| `sp-topgets.sql` | TOP 20 SQL by buffer gets between two Statspack snapshots. | `@sp-topgets <BEGIN_SNAP> <END_SNAP> <INST_ID>` | `@sp-topgets 1200 1210 0` |
-| `sp-topapp.sql` | TOP 20 SQL by application wait time between two Statspack snapshots. | `@sp-topapp <BEGIN_SNAP> <END_SNAP> <INST_ID>` | `@sp-topapp 1200 1210 0` |
-| `sp-hsa.sql` | Per-snapshot history of a SQL_ID for the last N hours. | `@sp-hsa <SQL_ID> <HOURS> <INST_ID>` | `@sp-hsa 29qp10usqkqh0 24 0` |
+| `sp/sp-topgets.sql` | TOP 20 SQL by buffer gets between two Statspack snapshots. | `@sp/sp-topgets <BEGIN_SNAP> <END_SNAP> <INST_ID>` | `@sp/sp-topgets 1200 1210 0` |
+| `sp/sp-topapp.sql` | TOP 20 SQL by application wait time between two Statspack snapshots. | `@sp/sp-topapp <BEGIN_SNAP> <END_SNAP> <INST_ID>` | `@sp/sp-topapp 1200 1210 0` |
+| `sp/sp-hsa.sql` | Per-snapshot history of a SQL_ID for the last N hours. | `@sp/sp-hsa <SQL_ID> <HOURS> <INST_ID>` | `@sp/sp-hsa 29qp10usqkqh0 24 0` |
 
 ## Segments
 
@@ -279,6 +279,7 @@ Each `sp-<name>.sql` is the Statspack version of the matching AWR report and use
 | Script | Description | Syntax | Example |
 |---|---|---|---|
 | `login.sql` | Default login script that sets the environment and variables used by the kit. | `@login` | `@login` |
+| `jr.sql` | Jobs currently running in DBMS_SCHEDULER and DBMS_JOB. | `@jr` | `@jr` |
 | `job_run.sql` / `job_stop.sql` | Runs / stops a DBMS_SCHEDULER job. | `@job_run <JOB_NAME>` | `@job_run APP.MY_JOB` |
 | `set_module.sql` | Sets MODULE and ACTION of the current session. | `@set_module <MODULE> <ACTION>` | `@set_module MYAPP BATCH01` |
 | `length.sql` | Length of a string. | `@length <STRING>` | `@length c3bpu9sapxhpw` |
@@ -287,4 +288,4 @@ Each `sp-<name>.sql` is the Statspack version of the matching AWR report and use
 
 ---
 
-Helper scripts (`*_helper*.sql`, `awr-topseg_helper*.sql`, `sp-topseg_helper*.sql`, `ds_filter*.sql`, `modify_*_helper.sql`) are called by the scripts above. The `shared/` folder holds third-party scripts, each credited to its original author.
+Helper scripts (`*_helper*.sql`, `awr/awr-topseg_helper*.sql`, `sp/sp-topseg_helper*.sql`, `ds_filter*.sql`, `modify_*_helper.sql`) are called by the scripts above. The `shared/` folder holds third-party scripts, each credited to its original author.
